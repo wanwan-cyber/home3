@@ -414,6 +414,51 @@ html.ttimg .ttact,html.ttimg .ttnote{display:none!important}html.ttimg .ttov{pos
 .cpad button.bad{background:#c9c2b0;box-shadow:0 4px 0 #9e9785}
 @media(max-width:420px){.cbox{gap:5px;padding:8px}.cpad{gap:7px}}
 
+/* 挑戰關卡 */
+.clv button b{white-space:nowrap;font-size:34px}
+.clv .cd2{font-size:18px;font-weight:700}
+.cbox.many{grid-template-columns:repeat(5,minmax(0,64px))}
+.cit.off{background:#eee5d6;box-shadow:none;cursor:default}
+.cit.off img{opacity:.22;filter:grayscale(1)}
+.cit.off::after{content:"";position:absolute;inset:8%;background:linear-gradient(45deg,transparent 46%,#e8483b 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#e8483b 46% 54%,transparent 54%)}
+.cadd{display:flex;align-items:center;justify-content:center;gap:8px}
+.cadd .cbox{flex:1;max-width:270px;align-self:stretch;align-content:center}
+.cbox.three{grid-template-columns:repeat(3,minmax(0,76px))}
+.cop{font-size:44px;color:#e8483b}
+.ctwo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cside{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,72px));justify-content:center;align-content:center;gap:8px;min-height:230px;padding:16px 8px;border-radius:22px;border:4px solid #ead7b8;background:#fff6e6;cursor:pointer}
+.cside img{width:100%;aspect-ratio:1;object-fit:contain;pointer-events:none}
+.cside.good{border-color:#17a05a;background:#eafbe9}.cside.bad{border-color:#e8483b}
+.cseq{display:flex;justify-content:center;gap:clamp(5px,1.5vw,12px);margin:14px 0}
+.cseq b{flex:0 1 92px;aspect-ratio:1;display:grid;place-items:center;border-radius:18px;background:#fff0b3;border:3px solid #ffc81f;font-size:clamp(28px,7vw,44px)}
+.cseq .q{background:#fff;border:4px dashed #e8483b;color:#e8483b}
+.cseq .q.good{background:#eafbe9;border:4px solid #17a05a;color:#17a05a}
+.cpad.four{grid-template-columns:repeat(4,minmax(0,84px))}
+
+/* 寫一寫 */
+.wrib{background:#2f7de1;box-shadow:0 4px 0 #1f5aa8}
+.wrg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:2px dashed #ead7b8}
+.wrg:first-of-type{border-top:0}
+.wrcs{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto}
+.wrcs.fin{justify-content:center;margin:8px 0}
+.wrcs button,.wrcs span{position:relative;width:54px;height:54px;padding:8px;border-radius:14px;border:3px solid #ead7b8;background:#fffaf0;cursor:pointer}
+.wrcs button.done{border-color:#ffc81f;background:#fff4c9}
+.wrcs i{position:absolute;top:-10px;right:-5px;font-style:normal;font-size:18px;line-height:1;color:#e0a000}
+.wrcs svg{display:block;width:100%;height:100%}
+.wrcs path{fill:none;stroke:#4a362a;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.wrg .tdt{font-size:14px;color:#9e8570}
+.wrw{text-align:center}.wrw .pg{margin:0;color:#9e8570;font-weight:700}
+.wrb{display:block;width:min(100%,400px,56vh);min-width:240px;margin:0 auto 10px;aspect-ratio:1;border-radius:22px;border:4px solid #ead7b8;background:#fffdf7;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.wrb path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wrb .wg{stroke:#eadfc8;stroke-width:.7;stroke-dasharray:3 3}
+.wrb .w0{stroke:#ece4d6;stroke-width:12}
+.wrb .w2{stroke:#bcd8ff;stroke-width:12}
+.wrb .w1{stroke:#2f7de1;stroke-width:12}
+.wrb .wd{fill:#e8483b}
+.wrb text{fill:#fff;font-size:9px;font-weight:800}
+.wrb .wa{stroke:#e8483b;stroke-width:2.6}
+.wrw .amsg{min-height:1.9em}
+
 </style>
 </head>
 <body class="zy">
@@ -448,6 +493,7 @@ html.ttimg .ttact,html.ttimg .ttnote{display:none!important}html.ttimg .ttov{pos
   <div class="acts">
     <button class="go" id="logBtn">這週紀錄</button>
     <button class="go addb" id="cntBtn">數一數</button>
+    <button class="go wrib" id="wriBtn">寫一寫</button>
     <button class="go coinb" id="coinBtn">金幣小屋</button>
     <button class="go alt" id="speak">唸給我聽</button>
     <button class="go alt" id="reset">全部重來</button>
@@ -523,6 +569,7 @@ html.ttimg .ttact,html.ttimg .ttnote{display:none!important}html.ttimg .ttov{pos
 <div class="ttov" id="mul" hidden></div>
 <div class="ttov" id="add" hidden></div>
 <div class="ttov" id="cnt" hidden></div>
+<div class="ttov" id="wri" hidden></div>
 <div class="ttov" id="coin" hidden></div>
 <div class="toast" id="toast"></div>
 <div class="party" id="party"></div>
@@ -624,8 +671,8 @@ function ask(title,desc,math,cb){
 const ZI={b:'ㄅ',p:'ㄆ',m:'ㄇ',f:'ㄈ',d:'ㄉ',t:'ㄊ',n:'ㄋ',l:'ㄌ',g:'ㄍ',k:'ㄎ',h:'ㄏ',j:'ㄐ',q:'ㄑ',x:'ㄒ',zh:'ㄓ',ch:'ㄔ',sh:'ㄕ',r:'ㄖ',z:'ㄗ',c:'ㄘ',s:'ㄙ'};
 const ZF={a:'ㄚ',o:'ㄛ',e:'ㄜ','ê':'ㄝ',ai:'ㄞ',ei:'ㄟ',ao:'ㄠ',ou:'ㄡ',an:'ㄢ',en:'ㄣ',ang:'ㄤ',eng:'ㄥ',er:'ㄦ',ong:'ㄨㄥ',i:'ㄧ',ia:'ㄧㄚ',io:'ㄧㄛ',ie:'ㄧㄝ',iai:'ㄧㄞ',iao:'ㄧㄠ',iu:'ㄧㄡ',iou:'ㄧㄡ',ian:'ㄧㄢ',in:'ㄧㄣ',iang:'ㄧㄤ',ing:'ㄧㄥ',iong:'ㄩㄥ',u:'ㄨ',ua:'ㄨㄚ',uo:'ㄨㄛ',uai:'ㄨㄞ',ui:'ㄨㄟ',uei:'ㄨㄟ',uan:'ㄨㄢ',un:'ㄨㄣ',uen:'ㄨㄣ',uang:'ㄨㄤ',ueng:'ㄨㄥ',v:'ㄩ',ve:'ㄩㄝ',van:'ㄩㄢ',vn:'ㄩㄣ'};
 const ZT=['˙','','ˊ','ˇ','ˋ','˙'];
-const TW={'期':'qi2','微':'wei2','危':'wei2','擊':'ji2','突':'tu2','暫':'zhan4','播':'bo1','識':'shi4','液':'yi4','垃':'le4','圾':'se4','帆':'fan2','誰':'shei2','寂':'ji2','跡':'ji1','冊':'ce4','簿':'bu4','企':'qi4','喔':'o1','囉':'luo0','們':'men0','還':'hai2','嗎':'ma0','呢':'ne0','吧':'ba0','啦':'la0'};
-const TWW={'柵欄':['zha4','lan2'],'蘑菇':['mo2','gu1'],'火車':['huo3','che1'],'汽車':['qi4','che1'],'風車':['feng1','che1'],'娃娃':['wa2','wa2'],'推車':['tui1','che1'],'下鋪':['xia4','pu4'],'骨頭':['gu3','tou0'],'房間':['fang2','jian1'],'東西':['dong1','xi0'],'還差':['hai2','cha1'],'角色':['jue2','se4'],'頭髮':['tou2','fa3'],'乾淨':['gan1','jing4'],'餅乾':['bing3','gan1'],'做得':['zuo4','de0'],'記得':['ji4','de0'],'覺得':['jue2','de0'],'睡覺':['shui4','jiao4'],'午覺':['wu3','jiao4'],'重來':['chong2','lai2'],'重新':['chong2','xin1'],'重寫':['chong2','xie3'],'背起':['bei1','qi3'],'背包':['bei1','bao1'],'便當':['bian4','dang1'],'音樂':['yin1','yue4'],'還書':['huan2','shu1'],'歸還':['gui1','huan2'],'長大':['zhang3','da4'],'得到':['de2','dao4'],'教室':['jiao4','shi4'],'教學':['jiao4','xue2'],'教具':['jiao4','ju4'],'種子':['zhong3','zi0']};
+const TW={'數':'shu3','期':'qi2','微':'wei2','危':'wei2','擊':'ji2','突':'tu2','暫':'zhan4','播':'bo1','識':'shi4','液':'yi4','垃':'le4','圾':'se4','帆':'fan2','誰':'shei2','寂':'ji2','跡':'ji1','冊':'ce4','簿':'bu4','企':'qi4','喔':'o1','囉':'luo0','們':'men0','還':'hai2','嗎':'ma0','呢':'ne0','吧':'ba0','啦':'la0'};
+const TWW={'跟著':['gen1','zhe0'],'接著':['jie1','zhe0'],'數字':['shu4','zi4'],'數學':['shu4','xue2'],'教教我':['jiao1','jiao1','wo3'],'比較':['bi3','jiao4'],'暖身':['nuan3','shen1'],'柵欄':['zha4','lan2'],'蘑菇':['mo2','gu1'],'火車':['huo3','che1'],'汽車':['qi4','che1'],'風車':['feng1','che1'],'娃娃':['wa2','wa2'],'推車':['tui1','che1'],'下鋪':['xia4','pu4'],'骨頭':['gu3','tou0'],'房間':['fang2','jian1'],'東西':['dong1','xi0'],'還差':['hai2','cha1'],'角色':['jue2','se4'],'頭髮':['tou2','fa3'],'乾淨':['gan1','jing4'],'餅乾':['bing3','gan1'],'做得':['zuo4','de0'],'記得':['ji4','de0'],'覺得':['jue2','de0'],'睡覺':['shui4','jiao4'],'午覺':['wu3','jiao4'],'重來':['chong2','lai2'],'重新':['chong2','xin1'],'重寫':['chong2','xie3'],'背起':['bei1','qi3'],'背包':['bei1','bao1'],'便當':['bian4','dang1'],'音樂':['yin1','yue4'],'還書':['huan2','shu1'],'歸還':['gui1','huan2'],'長大':['zhang3','da4'],'得到':['de2','dao4'],'教室':['jiao4','shi4'],'教學':['jiao4','xue2'],'教具':['jiao4','ju4'],'種子':['zhong3','zi0']};
 function toZy(py){
   let m=String(py).toLowerCase().replace(/ü/g,'v').match(/^([a-zv]+)(\d)?$/);if(!m)return '';
   let [,b,t]=m;t=t==null?0:+t;
@@ -707,7 +754,7 @@ let voice=null;
 function say(t){
   if(!snd||!window.speechSynthesis)return;
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.95;u.pitch=1.25;
-    if(!voice)voice=speechSynthesis.getVoices().find(v=>/zh[-_]TW/i.test(v.lang))||null;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}
+    if(!voice){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/mei-?jia|美佳/i.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||null}if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}
 }
 
 const TTS={'國語':'#ffd3cf','數學':'#cfe4ff','生活':'#d5f0c8','體育':'#ffdcae','健康':'#e3d7ff','客家語':'#fff0a8','生活家':'#c9eee6','愛閱家':'#ffd3ea','關懷家':'#f3dcc4','英語':'#ffe7a8','音樂':'#ffd9b3','美勞':'#e9f5b8'};
@@ -1006,34 +1053,57 @@ function addClick(e){
 }
 document.addEventListener('keydown',e=>{if($('add').hidden||A.v!=='quiz')return;if(/^\d$/.test(e.key))addKey(e.key);else if(e.key==='Backspace')addKey('del');else if(e.key==='Enter'){e.preventDefault();addKey('ok')}});
 /* 數一數：中班數數練習。點圖片會唸出數字幫忙數，「教我」會一個一個數給你聽 */
-const CLV=[{id:'s5',n:'1 到 5',a:1,b:5},{id:'s10',n:'6 到 10',a:6,b:10},{id:'mix',n:'1 到 10',a:1,b:10}];
+const CLV=[
+ {id:'s5',t:'cnt',n:'1 到 5',a:1,b:5,ic:'1～5',d:'數一數'},{id:'s10',t:'cnt',n:'6 到 10',a:6,b:10,ic:'6～10',d:'數一數'},{id:'mix',t:'cnt',n:'1 到 10',a:1,b:10,ic:'1～10',d:'數一數'},
+ {id:'s20',t:'cnt',n:'11 到 20',a:11,b:20,ic:'11～20',d:'自己數，沒有提示',hard:1},{id:'more',t:'more',n:'比多少',ic:'5 ? 8',d:'哪一邊比較多',hard:1},
+ {id:'seq',t:'seq',n:'少了誰',ic:'3 4 ? 6',d:'少了哪個數字',hard:1},{id:'add',t:'add',n:'合起來',ic:'2 + 3',d:'合起來有幾個',hard:1},{id:'sub',t:'sub',n:'剩下幾個',ic:'5 − 2',d:'拿走以後剩下幾個',hard:1}];
 const COBJ=[['berry','個'],['cherry','個'],['donut','個'],['icecream','個'],['cupcake','個'],['lolly','支'],['candy','顆'],['star','顆'],['melon','片'],['sunflower','朵'],['mushroom','朵'],['balloon','個'],['egg','顆'],['duck','隻'],['bee','隻'],['ladybug','隻']].filter(([id])=>STK.some(x=>x.id===id));
-const cntSay=n=>n===10?'十':CN[n];
+const cntSay=n=>numSay(n);
 let CQ={v:'home',k:'',q:[],i:0},cntT=null,cntTeach=null;
 const cntD=()=>{const d=load('kid.cnt',{});d.p=d.p||{};return d};
+function cntOne(l){
+  const o=COBJ[rnd(0,COBJ.length-1)],q={t:l.t,o:o[0],mw:o[1]};
+  if(l.t==='cnt'){q.n=q.ans=rnd(l.a,l.b);q.ch=Array.from({length:l.b>10?10:l.b},(_,j)=>j+(l.b>10?11:1))}
+  else if(l.t==='more'){const a=rnd(3,9),b=a+rnd(1,3);q.less=rnd(0,2)===0;q.g=rnd(0,1)?[a,b]:[b,a];const w=q.less?Math.min(a,b):Math.max(a,b);q.ans=q.g.indexOf(w)}
+  else if(l.t==='seq'){const st=rnd(1,16),h=rnd(0,4),back=rnd(0,3)===0;q.s=[0,1,2,3,4].map(i=>st+i);if(back)q.s.reverse();q.h=h;q.ans=q.s[h];const c=new Set([q.ans]);while(c.size<4){const v=q.ans+rnd(-3,3);if(v>0&&v<=21&&!q.s.some((x,i)=>i!==h&&x===v)||(c.size>2&&v>0))c.add(v);else if(rnd(0,4)===0)c.add(rnd(1,20))}q.ch=[...c].sort((x,y)=>x-y)}
+  else if(l.t==='add'){const a=rnd(1,6),b=rnd(1,Math.min(6,10-a));q.g=[a,b];q.n=q.ans=a+b}
+  else{q.n=rnd(4,10);q.k=rnd(1,Math.min(5,q.n-1));q.ans=q.n-q.k}
+  if(!q.ch)q.ch=[1,2,3,4,5,6,7,8,9,10];
+  q.sig=[q.n,q.k,q.g,q.s,q.h].join('|');return q;
+}
 function cntQs(k){
-  const l=CLV.find(x=>x.id===k);const out=[];let last=-1,lastO='';
-  while(out.length<10){const n=rnd(l.a,l.b),o=COBJ[rnd(0,COBJ.length-1)];if(n===last||o[0]===lastO)continue;last=n;lastO=o[0];out.push({n,o:o[0],mw:o[1]})}
+  const l=CLV.find(x=>x.id===k),out=[];let tries=0;
+  while(out.length<10){const q=cntOne(l),p=out[out.length-1];if(p&&(p.sig===q.sig||p.o===q.o))continue;if(tries++<200&&l.hard&&out.some(x=>x.sig===q.sig))continue;out.push(q)}
   return out;
 }
+const cntL=()=>CLV.find(x=>x.id===CQ.k);
 const cntQ=()=>CQ.q[CQ.i];
-const cntAskTxt=q=>`數一數，有幾${q.mw}${stkOf(q.o).n}？`;
+const cntAskTxt=q=>{const nm=stkOf(q.o).n;
+  return q.t==='more'?`哪一邊的${nm}比較${q.less?'少':'多'}？`:q.t==='seq'?'少了哪一個數字？':q.t==='add'?`合起來有幾${q.mw}${nm}？`:q.t==='sub'?`拿走${cntSay(q.k)}${q.mw}，還剩幾${q.mw}？`:`數一數，有幾${q.mw}${nm}？`};
 function cntAsk(){say(cntAskTxt(cntQ()))}
-function cntNew(){CQ.mk=[];CQ.res=null;CQ.bad=0;CQ.pick=null;clearInterval(cntTeach);cntTeach=null}
+function cntNew(){CQ.mk=[];CQ.no=!cntL().hard;CQ.res=null;CQ.bad=0;CQ.pick=null;clearInterval(cntTeach);cntTeach=null}
 function cntStart(k){clearTimeout(cntT);CQ={v:'quiz',k,q:cntQs(k),i:0,wr:new Set()};cntNew();cntDraw();$('cnt').scrollTop=0;setTimeout(cntAsk,300)}
+function cntPic(q){
+  const src=stkOf(q.o).src,it=(j,off)=>{const m=CQ.mk.indexOf(j);return `<button type="button" class="cit${m>=0?' on':''}${off?' off':''}"${off?' disabled':''} data-cit="${j}" aria-label="圖片"><img src="${src}" alt="" draggable="false">${m>=0&&CQ.no?`<span class="cno" data-nozy>${m+1}</span>`:''}</button>`};
+  const row=(n,f,off)=>Array.from({length:n},(_,j)=>it(f+j,off&&off(j))).join(''),gd=CQ.res==='good'?' good':'';
+  if(q.t==='seq')return `<div class="cseq" data-nozy>${q.s.map((v,i)=>i===q.h?`<b class="q${gd}">${CQ.res==='good'||CQ.no?v:'?'}</b>`:`<b>${v}</b>`).join('')}</div>`;
+  if(q.t==='more')return `<div class="ctwo">${q.g.map((n,i)=>`<button type="button" data-cn="${i}" class="cside${CQ.pick===i?(CQ.res==='good'?' good':' bad'):''}" aria-label="${i?'右邊':'左邊'}">${Array.from({length:n},()=>`<img src="${src}" alt="" draggable="false">`).join('')}${CQ.no||CQ.res==='good'?`<span class="cno" data-nozy>${n}</span>`:''}</button>`).join('')}</div>`;
+  if(q.t==='add')return `<div class="cadd"><div class="cbox three${gd}">${row(q.g[0],0)}</div><b class="cop" data-nozy>+</b><div class="cbox three${gd}">${row(q.g[1],q.g[0])}</div></div>`;
+  return `<div class="cbox${q.n>10?' many':''}${gd}">${row(q.n,0,q.t==='sub'?j=>j>=q.n-q.k:null)}</div>`;
+}
 function cntDraw(){
   const d=cntD(),el=$('cnt');let body='';
   if(CQ.v==='home'){
     body=`<p class="mh">選一關，一次 <span data-nozy>10</span> 題。最多錯 <span data-nozy>1</span> 題就過關，多拿 <span data-nozy>20</span> 個金幣！</p>
-<div class="msec"><div class="clv">${CLV.map(l=>`<button type="button" data-clv="${l.id}" class="${d.p[l.id]?'done':''}${didToday('c'+l.id)?' td':''}"><b data-nozy>${l.a}～${l.b}</b><span class="cdots" aria-hidden="true">${'●'.repeat(Math.min(l.b,5))}${l.b>5?'<br>'+'●'.repeat(l.b-5):''}</span>${didToday('c'+l.id)?'<span class="tdt">今天玩過</span>':''}${d.p[l.id]?'<span class="ok" data-nozy>★</span>':''}</button>`).join('')}</div></div>`;
+${[[1,'挑戰關卡'],[0,'暖身關卡']].map(([h,t])=>`<div class="msec"><h3>${t}</h3><div class="clv">${CLV.filter(l=>!!l.hard===!!h).map(l=>`<button type="button" data-clv="${l.id}" class="${d.p[l.id]?'done':''}"><b data-nozy>${l.ic}</b><span class="cd2">${l.d}</span>${didToday('c'+l.id)?'<span class="tdt">今天玩過</span>':''}${d.p[l.id]?'<span class="ok" data-nozy>★</span>':''}</button>`).join('')}</div></div>`).join('')}`;
   }else if(CQ.v==='quiz'){
-    const q=cntQ(),src=stkOf(q.o).src,max=CLV.find(x=>x.id===CQ.k).b;
+    const q=cntQ(),eq=q.t==='add'?`${q.g[0]} + ${q.g[1]} = ${q.ans}`:q.t==='sub'?`${q.n} − ${q.k} = ${q.ans}`:'';
+    const tip=q.t==='more'?'點你選的那一邊':q.t==='seq'?'選一個數字放進去':'數好了，按下面的數字';
     body=`<div class="msec cq"><p class="pg">第 <span data-nozy>${CQ.i+1}</span> 題・還剩 <span data-nozy>${CQ.q.length-CQ.i}</span> 題</p>
-<p class="cqt">${esc(cntAskTxt(q))}</p>
-<div class="cbox${CQ.res==='good'?' good':''}">${Array.from({length:q.n},(_,j)=>{const m=CQ.mk.indexOf(j);return `<button type="button" class="cit${m>=0?' on':''}" data-cit="${j}" aria-label="第 ${j+1} 個"><img src="${src}" alt="" draggable="false">${m>=0?`<span class="cno" data-nozy>${m+1}</span>`:''}</button>`}).join('')}</div>
-<p class="amsg ${CQ.res==='good'?'good':CQ.res==='bad'?'bad':''}">${CQ.res==='good'?`答對了！有 <span data-nozy>${q.n}</span> ${q.mw}`:CQ.res==='bad'?'不對喔，點圖片再數一次':'點圖片，一個一個數'}</p>
-<div class="cpad" data-nozy>${Array.from({length:max},(_,j)=>j+1).map(n=>`<button type="button" data-cn="${n}" class="${CQ.pick===n?(CQ.res==='good'?'good':'bad'):''}">${n}</button>`).join('')}</div>
-<div class="mrow"><button class="go alt" type="button" id="cHear">聽題目</button><button class="go alt" type="button" id="cTeach">教我數</button></div></div>`;
+<p class="cqt">${esc(cntAskTxt(q))}</p>${cntPic(q)}
+<p class="amsg ${CQ.res==='good'?'good':CQ.res==='bad'?'bad':''}">${CQ.res==='good'?`答對了！${eq?`<span data-nozy>${eq}</span>`:''}`:CQ.res==='bad'?'不對喔，再想一想':tip}</p>
+${q.t==='more'?'':`<div class="cpad${q.ch.length===4?' four':''}" data-nozy>${q.ch.map(n=>`<button type="button" data-cn="${n}" class="${CQ.pick===n?(CQ.res==='good'?'good':'bad'):''}">${n}</button>`).join('')}</div>`}
+<div class="mrow"><button class="go alt" type="button" id="cHear">聽題目</button><button class="go alt" type="button" id="cTeach">教教我</button></div></div>`;
   }else{
     const e=CQ.end;
     body=`<div class="msec mend"><div style="width:min(40vw,170px);margin:0 auto">${artA(hero())}</div><p class="big">${e.title}</p><p class="mh">${e.desc}</p>${gotHtml(e.got)}
@@ -1045,31 +1115,35 @@ function cntDraw(){
 function cntTap(j){
   if(CQ.res==='good'||cntTeach)return;
   const m=CQ.mk.indexOf(j);
-  if(m>=0){CQ.mk.splice(m,1);sfx('undo')}else{CQ.mk.push(j);sfx('tick');say(cntSay(CQ.mk.length))}
+  if(m>=0){CQ.mk.splice(m,1);sfx('undo')}else{CQ.mk.push(j);sfx('tick');if(CQ.no)say(cntSay(CQ.mk.length))}
   cntDraw();
 }
 function cntDoTeach(){
-  const q=cntQ();clearInterval(cntTeach);CQ.mk=[];CQ.res=null;CQ.pick=null;cntDraw();
+  const q=cntQ();clearInterval(cntTeach);cntTeach=null;CQ.mk=[];CQ.res=null;CQ.pick=null;CQ.no=true;CQ.wr.add(CQ.i);cntDraw();
+  if(q.t==='more'){say(`左邊有${cntSay(q.g[0])}${q.mw}，右邊有${cntSay(q.g[1])}${q.mw}`);return}
+  if(q.t==='seq'){say(q.s.map(cntSay).join('，'));return}
   let j=0;cntTeach=setInterval(()=>{
     if(CQ.v!=='quiz'){clearInterval(cntTeach);cntTeach=null;return}
-    if(j<q.n){CQ.mk.push(j);j++;say(cntSay(j));cntDraw();return}
-    clearInterval(cntTeach);cntTeach=null;say(`總共${cntSay(q.n)}${q.mw}`);
+    if(j<q.ans){CQ.mk.push(j);j++;say(cntSay(j));cntDraw();return}
+    clearInterval(cntTeach);cntTeach=null;say(`總共${cntSay(q.ans)}${q.mw}`);
   },900);
 }
 function cntPick(n){
   if(CQ.res==='good'||cntTeach)return;
   const q=cntQ();CQ.pick=n;
-  if(n===q.n){CQ.res='good';sfx('level');say(`答對了！${cntSay(n)}${q.mw}${stkOf(q.o).n}`);cntDraw();
-    cntT=setTimeout(()=>{CQ.i++;if(CQ.i>=CQ.q.length)cntFinish();else{cntNew();cntDraw();cntAsk()}},1800);return}
+  if(n===q.ans){CQ.res='good';sfx('level');
+    say('答對了！'+(q.t==='more'?`${cntSay(q.g[n])}${q.mw}比較${q.less?'少':'多'}`:q.t==='seq'?cntSay(n):q.t==='add'?`${cntSay(q.g[0])}加${cntSay(q.g[1])}等於${cntSay(n)}`:q.t==='sub'?`${cntSay(q.n)}減${cntSay(q.k)}等於${cntSay(n)}`:cntSay(n)+q.mw+stkOf(q.o).n));cntDraw();
+    cntT=setTimeout(()=>{CQ.i++;if(CQ.i>=CQ.q.length)cntFinish();else{cntNew();cntDraw();cntAsk()}},2200);return}
   CQ.res='bad';CQ.wr.add(CQ.i);CQ.bad++;sfx('undo');cntDraw();
-  if(CQ.bad>=2){say('我們一起數');setTimeout(()=>{if(CQ.v==='quiz'&&CQ.res==='bad')cntDoTeach()},900)}else say('不對喔，再數一次');
+  const c=CQ,i=CQ.i;
+  if(CQ.bad>=2){say('我們一起看');cntT=setTimeout(()=>{if(CQ===c&&c.v==='quiz'&&c.i===i&&c.res==='bad')cntDoTeach()},900)}else say('不對喔，再想一想');
 }
 function cntFinish(){
   const d=cntD(),l=CLV.find(x=>x.id===CQ.k),miss=CQ.wr.size,ok=miss<=1;let first=false,title,desc;
-  if(ok&&!d.p[l.id]){d.p[l.id]=1;save('kid.cnt',d);first=true;title='過關！';desc=`數 ${l.n}，你學會了！`}
+  if(ok&&!d.p[l.id]){d.p[l.id]=1;save('kid.cnt',d);first=true;title='過關！';desc=`「${l.n}」這一關，你學會了！`}
   else if(!miss){title='全部答對！';desc='你好棒，繼續保持！'}
   else{title='答完了！';desc=`錯了 ${miss} 題，多玩幾次會更厲害！`}
-  CQ.v='end';CQ.end={title,desc,got:earn(10,miss,first,'c'+l.id,'數 '+l.n)};cntDraw();$('cnt').scrollTop=0;
+  CQ.v='end';CQ.end={title,desc,got:earn(10,miss,first,'c'+l.id,l.n)};cntDraw();$('cnt').scrollTop=0;
   if(first||!miss){sfx('win');party();say(title+desc)}else{sfx('level');say('答完了，再練習一下就會更厲害')}
 }
 function openCnt(){clearTimeout(cntT);clearInterval(cntTeach);cntTeach=null;CQ={v:'home'};cntDraw();$('cnt').hidden=false;$('cnt').scrollTop=0}
@@ -1086,6 +1160,124 @@ function cntClick(e){
   if(t.closest('#cHear'))return cntAsk();
   if(t.closest('#cTeach'))return cntDoTeach();
 }
+
+/* 寫一寫：用手指描數字和注音。要照筆順、從紅點開始、沿著線走才會上色；中途放手可以接著寫 */
+const WR={"0":["M50 10 C22 10 22 90 50 90 C78 90 78 10 50 10"],"1":["M50 10 L50 90"],"2":["M28 30 C30 4 72 4 72 32 C72 52 42 70 27 90 L76 90"],"3":["M28 20 C40 4 72 8 70 28 C68 46 52 47 44 47 C62 47 76 54 75 70 C73 94 36 96 25 78"],"4":["M54 10 L22 64 L80 64","M62 38 L62 90"],"5":["M34 12 L30 46 C44 36 74 38 74 64 C74 94 36 96 24 80","M34 12 L72 12"],"6":["M66 10 C40 22 26 46 26 66 C26 98 74 98 74 68 C74 44 36 42 27 64"],"7":["M24 12 L76 12 L42 90"],"8":["M70 24 C64 4 30 6 30 28 C30 50 74 48 74 71 C74 96 26 96 26 71 C26 50 68 46 70 24"],"9":["M72 30 C68 4 28 6 28 33 C28 60 68 58 72 30 L68 90"],"10":["M20 10 L20 90","M66 10 C38 10 38 90 66 90 C94 90 94 10 66 10"],"ㄅ":["M34.3 9.5 L14.0 42.5 L85.1 37.5 Q82.5 70.5 54.6 90.8 L44.4 83.2"],"ㄆ":["M38.5 9.5 L22.0 34.9 L81.7 29.8 Q65.1 65.4 18.2 88.3","M22.0 45.1 L84.2 84.4"],"ㄇ":["M11.8 22.2 L14.3 83.2","M11.8 22.2 L86.7 15.9 L82.9 81.9"],"ㄈ":["M13.1 19.7 L82.9 14.6","M14.3 19.7 L16.9 83.2 L88.0 81.9"],"ㄉ":["M35.9 9.5 L16.9 40.0 L82.9 32.4 Q81.7 70.5 60.1 92.1 L51.2 84.4","M49.9 36.2 Q41.0 65.4 14.3 89.5"],"ㄊ":["M9.7 45.1 L88.4 40.0","M51.6 12.1 Q41.4 47.6 26.2 85.7 L71.9 76.8","M69.3 62.9 L82.0 84.4"],"ㄋ":["M22.9 17.1 L71.1 12.1 L49.5 40.0 L81.3 40.0 Q73.7 75.6 48.3 90.8 L38.1 83.2"],"ㄌ":["M24.5 7.0 L11.8 34.9 L85.5 29.8 Q82.9 70.5 63.9 90.8 L51.2 83.2","M55.0 5.7 Q47.4 54.0 13.1 87.0"],"ㄍ":["M41.0 7.0 L13.1 47.6 L39.7 90.8","M82.9 7.0 L56.3 50.2 L82.9 90.8"],"ㄎ":["M10.5 14.6 L89.3 10.8","M46.1 14.6 L32.1 43.8 L72.8 41.3 Q70.2 70.5 51.2 89.5 L39.7 81.9"],"ㄏ":["M28.3 18.4 L88.0 14.6","M30.9 18.4 Q34.7 60.3 10.5 83.2"],"ㄐ":["M27.0 9.5 L28.3 67.9 L75.3 51.4","M75.3 7.0 L74.0 90.8"],"ㄑ":["M69.8 8.3 L25.4 48.9 L73.7 90.8"],"ㄒ":["M11.8 13.3 L88.0 10.8","M51.2 13.3 L51.2 87.0"],"ㄓ":["M15.1 22.2 L17.7 60.3 L74.8 55.2","M78.6 21.0 L74.8 55.2","M45.6 7.0 L46.9 83.2","M10.0 89.5 L87.5 84.4"],"ㄔ":["M66.8 5.7 Q51.6 26.0 27.4 38.7","M73.1 29.8 Q54.1 51.4 23.6 66.7","M55.4 51.4 L56.6 92.1"],"ㄕ":["M30.0 13.3 L85.8 8.3 L79.5 37.5","M32.5 41.3 L79.5 37.5","M32.5 41.3 Q33.8 73.0 13.5 92.1"],"ㄖ":["M16.4 12.1 L17.7 88.3","M16.4 12.1 L81.1 7.0 L81.1 88.3","M36.7 34.9 L53.2 55.2","M17.7 88.3 L81.1 87.0"],"ㄗ":["M11.8 13.3 L85.5 8.3 Q81.7 45.1 63.9 60.3 L55.0 52.7","M38.5 13.3 L38.5 90.8"],"ㄘ":["M10.5 31.1 L88.0 24.8","M46.1 7.0 L34.7 56.5 L76.6 52.7 Q71.5 80.6 49.9 93.3"],"ㄙ":["M52.4 10.8 L11.8 85.7 L86.7 76.8","M79.1 60.3 L91.8 89.5"],"ㄚ":["M17.3 10.8 L51.6 47.6","M85.8 8.3 L51.6 47.6","M51.6 47.6 L51.6 90.8"],"ㄛ":["M10.5 14.6 L88.0 9.5","M52.4 13.3 L52.4 41.3 Q19.4 40.0 19.4 64.1 Q22.0 89.5 52.4 89.5 Q75.3 89.5 84.2 75.6"],"ㄜ":["M10.5 31.1 L86.7 24.8","M51.2 7.0 L51.2 47.6 Q19.4 46.3 19.4 67.9 Q20.7 90.8 49.9 90.8 Q72.8 90.8 82.9 76.8"],"ㄝ":["M8.4 45.1 L90.9 41.3","M70.6 8.3 L64.3 69.2","M28.7 12.1 L31.2 83.2 Q33.8 89.5 40.1 89.5 L80.8 87.0"],"ㄞ":["M9.7 10.8 L88.4 7.0","M17.3 26.0 L16.0 48.9 L83.3 38.7 Q80.8 73.0 61.7 92.1","M52.8 10.8 Q50.3 60.3 9.7 92.1"],"ㄟ":["M10.2 17.1 L34.3 9.5 Q49.5 60.3 87.6 88.3"],"ㄠ":["M47.7 10.8 L21.1 40.0 L50.3 56.5","M77.0 27.3 L19.8 88.3 L75.7 79.4","M69.3 64.1 L82.0 92.1"],"ㄡ":["M18.2 13.3 L80.4 8.3 Q61.3 62.9 10.5 88.3","M20.7 31.1 Q53.7 70.5 91.8 88.3"],"ㄢ":["M16.9 13.3 L70.2 7.0 L58.8 31.1","M30.9 19.7 L19.4 50.2 L91.8 43.8 Q77.8 73.0 55.0 93.3"],"ㄣ":["M14.0 7.0 L10.2 46.3 L87.6 36.2 Q74.9 70.5 50.8 90.8"],"ㄤ":["M14.7 40.0 L85.8 34.9","M49.0 7.0 Q45.2 60.3 9.7 92.1","M56.6 45.1 L54.1 85.7 Q55.4 93.3 64.3 93.3 L90.9 90.8"],"ㄥ":["M48.3 13.3 L11.4 85.7 L87.6 81.9"],"ㄦ":["M30.9 13.3 Q32.1 67.9 6.7 90.8","M58.8 10.8 L56.3 78.1 Q57.5 87.0 66.4 87.0 L90.5 85.7"],"ㄧ":["M7.6 52.7 L88.9 46.3"],"ㄨ":["M77.8 10.8 Q53.7 62.9 5.5 92.1","M14.3 19.7 Q49.9 50.2 89.3 87.0"],"ㄩ":["M13.1 19.7 L11.8 84.4 L81.7 75.6","M84.2 12.1 L88.0 83.2"]};
+const WRG=[['n1','01234'],['n2',['5','6','7','8','9','10']],['z1','ㄅㄆㄇㄈ'],['z2','ㄉㄊㄋㄌ'],['z3','ㄍㄎㄏ'],['z4','ㄐㄑㄒ'],['z5','ㄓㄔㄕㄖ'],['z6','ㄗㄘㄙ'],['z7','ㄧㄨㄩ'],['z8','ㄚㄛㄜㄝ'],['z9','ㄞㄟㄠㄡ'],['z10','ㄢㄣㄤㄥㄦ']].map(([id,c])=>({id,c:[...c]}));
+/* 「美佳」會唸注音符號；別的聲音碰到符號沒聲音，改唸同音國字 */
+const WRS={'ㄈ':'佛','ㄉ':'德','ㄊ':'特','ㄋ':'呢','ㄌ':'勒','ㄖ':'日','ㄘ':'疵','ㄛ':'喔','ㄜ':'鵝','ㄝ':'耶','ㄟ':'欸','ㄤ':'昂','ㄥ':'亨','ㄦ':'兒','ㄅ':'玻','ㄆ':'坡','ㄇ':'摸','ㄍ':'哥','ㄎ':'科','ㄏ':'喝','ㄐ':'機','ㄑ':'七','ㄒ':'西','ㄓ':'知','ㄔ':'吃','ㄕ':'失','ㄗ':'資','ㄙ':'思','ㄚ':'啊','ㄞ':'哀','ㄠ':'凹','ㄡ':'歐','ㄢ':'安','ㄣ':'恩','ㄧ':'一','ㄨ':'屋','ㄩ':'淤'};
+const MJ=/mei-?jia|美佳/i,zyVoice=()=>{try{return speechSynthesis.getVoices().some(v=>MJ.test(v.name))}catch(e){return false}};
+const wrSay=c=>/\d/.test(c)?(c==='0'?'零':numSay(+c)):zyVoice()?c:WRS[c];
+let WQ={v:'home'},wrT=null,wrA=0;
+const wrD=()=>{const d=load('kid.wri',{});d.p=d.p||{};return d};
+const wrC=()=>WQ.cs[WQ.i],wrP=()=>WR[wrC()];
+const wrIcon=c=>`<svg viewBox="-4 -4 108 108" aria-hidden="true">${WR[c].map(p=>`<path d="${p}"/>`).join('')}</svg>`;
+function wrStop(){clearTimeout(wrT);cancelAnimationFrame(wrA);wrA=0;WQ.demo=false}
+function wrStart(cs,g){wrStop();WQ={v:'w',cs,g,i:0,r:0};wrNew();wrDraw();$('wri').scrollTop=0;wrT=setTimeout(()=>say(wrSay(wrC())),250)}
+function wrNew(){WQ.s=0;WQ.p=0;WQ.miss=0;WQ.ok=false;WQ.on=false;WQ.pt=null}
+function wrDraw(){
+  const el=$('wri');let body='';
+  if(WQ.v==='home'){
+    const d=wrD();
+    const grp=g=>`<div class="wrg"><div class="wrcs" data-nozy>${g.c.map(c=>`<button type="button" data-wc="${c}" class="${d.p[c]?'done':''}" aria-label="寫 ${c}">${wrIcon(c)}${d.p[c]?'<i>★</i>':''}</button>`).join('')}</div><button class="go" type="button" data-wg="${g.id}">開始寫</button>${didToday('w'+g.id)?'<span class="tdt">今天寫過</span>':''}</div>`;
+    body=`<p class="mh">按「開始寫」，寫完一整排就有金幣！也可以點一個字單獨練習。</p>
+<div class="msec"><h3>寫數字</h3>${WRG.slice(0,2).map(grp).join('')}</div><div class="msec"><h3>寫注音</h3>${WRG.slice(2).map(grp).join('')}</div>`;
+  }else if(WQ.v==='w'){
+    body=`<div class="msec wrw"><p class="pg">第 <span data-nozy>${WQ.i+1}</span> 個・共 <span data-nozy>${WQ.cs.length}</span> 個</p>
+<p class="cqt">${WQ.r?'換你自己寫一次':'從紅點開始，跟著描'}</p>
+<svg id="wrB" class="wrb" viewBox="-6 -6 112 112" role="img" aria-label="寫 ${wrC()}" data-nozy></svg>
+<p class="amsg" id="wrM"></p>
+<div class="mrow"><button class="go alt" type="button" id="wHear">唸一次</button><button class="go alt" type="button" id="wDemo">看筆順</button><button class="go alt" type="button" id="wRe">重寫</button></div></div>`;
+  }else{
+    const e=WQ.end;
+    body=`<div class="msec mend"><div style="width:min(40vw,170px);margin:0 auto">${artA(hero())}</div><p class="big">寫完了！</p><div class="wrcs fin" data-nozy>${WQ.cs.map(c=>`<span>${wrIcon(c)}</span>`).join('')}</div>${e?gotHtml(e):''}
+<div class="mrow"><button class="go alt" type="button" id="wAgain">再寫一次</button><button class="go" type="button" id="wHome">回寫一寫</button><button class="go coinb" type="button" data-tocoin>去金幣小屋</button></div></div>`;
+  }
+  el.innerHTML=`<div class="ttb"><div class="tthd"><h2>寫一寫</h2>${WQ.v==='home'?artA(hero()):''}</div>${body}<div class="ttact">${WQ.v==='w'?'<button class="go alt" type="button" id="wHome">‹ 回上一頁</button>':''}<button class="go" type="button" id="wriClose">關閉</button></div></div>`;
+  if(WQ.v==='w')wrBoard();
+  if(zyOn)try{annotate()}catch(_){}
+}
+/* 把目前這一筆切成一點一點 */
+function wrBoard(){
+  const b=$('wrB'),ps=wrP(),help=!WQ.r||WQ.miss>0||WQ.demo,cur=WQ.s;
+  b.innerHTML=`<path class="wg" d="M0 50H100M50 0V100"/>${ps.map(p=>`<path class="w0" d="${p}"/>`).join('')}${ps.map((p,i)=>i<cur?`<path class="w1" d="${p}"/>`:'').join('')}`;
+  if(cur>=ps.length)return;
+  const ns='http://www.w3.org/2000/svg',mk=(c,d)=>{const e=document.createElementNS(ns,'path');e.setAttribute('class',c);e.setAttribute('d',d);b.append(e);return e};
+  if(help)mk('w2',ps[cur]);
+  const ink=mk('w1',ps[cur]),len=ink.getTotalLength(),n=Math.ceil(len);
+  WQ.ink=ink;WQ.len=len;WQ.pts=Array.from({length:n+1},(_,i)=>{const t=ink.getPointAtLength(len*i/n);return [t.x,t.y]});
+  if(help){
+    const a=WQ.pts[0],z=WQ.pts[Math.min(n,14)],an=Math.atan2(z[1]-a[1],z[0]-a[0])*180/Math.PI;
+    b.insertAdjacentHTML('beforeend',`<g id="wrH"><circle class="wd" cx="${a[0]}" cy="${a[1]}" r="6.5"/><text x="${a[0]}" y="${a[1]+3}" text-anchor="middle">${cur+1}</text><path class="wa" transform="translate(${z[0]} ${z[1]}) rotate(${an})" d="M-3 -4 L4 0 L-3 4"/></g>`);
+  }
+  wrInk();
+}
+function wrInk(){const n=WQ.pts.length-1,l=WQ.len*WQ.p/n;WQ.ink.style.strokeDasharray=`${l} ${WQ.len+20}`;WQ.ink.style.visibility=WQ.p?'visible':'hidden'}
+const wrXY=e=>{const b=$('wrB'),m=b.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return [p.x,p.y]};
+function wrMove(a,b){
+  const st=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2));
+  for(let k=1;k<=st;k++){
+    const x=a[0]+(b[0]-a[0])*k/st,y=a[1]+(b[1]-a[1])*k/st;let best=-1,bd=18;
+    for(let j=WQ.p;j<Math.min(WQ.pts.length,WQ.p+(WQ.p?22:8));j++){const d=Math.hypot(WQ.pts[j][0]-x,WQ.pts[j][1]-y);if(d<bd){bd=d;best=j}}
+    if(best>WQ.p)WQ.p=best;
+  }
+}
+const wrMsg=(t,c)=>{const m=$('wrM');if(m){m.textContent=t;m.className='amsg '+(c||'')}};
+function wrDown(e){
+  if(WQ.v!=='w'||WQ.ok||WQ.demo||WQ.on||!e.target.closest('#wrB'))return;
+  e.preventDefault();WQ.on=e.pointerId;WQ.p0=WQ.p;WQ.pt=wrXY(e);try{$('wrB').setPointerCapture(e.pointerId)}catch(_){}
+  const ds=k=>Math.hypot(WQ.pts[k][0]-WQ.pt[0],WQ.pts[k][1]-WQ.pt[1]);WQ.rev=!WQ.p&&ds(0)>ds(WQ.pts.length-1)+3;
+  if(!WQ.rev)wrMove(WQ.pt,WQ.pt);wrInk();
+}
+function wrGo(e){
+  if(WQ.v!=='w'||WQ.on===false||WQ.on!==e.pointerId)return;
+  e.preventDefault();for(const v of (e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const q=wrXY(v);if(!WQ.rev)wrMove(WQ.pt,q);WQ.pt=q}
+  wrInk();if(WQ.p>=WQ.pts.length-3)wrDone();
+}
+function wrUp(e){
+  if(WQ.v!=='w'||WQ.on===false||WQ.on!==e.pointerId)return;
+  WQ.on=false;
+  if(WQ.p>=WQ.pts.length-1-Math.min(16,WQ.pts.length*.3))return wrDone();
+  if(WQ.p-WQ.p0<4){WQ.miss++;sfx('undo');const t=WQ.p>3?'接著剛剛的地方，繼續寫':'從紅點開始寫';wrMsg(t,'bad');say(t);wrBoard()}
+  else wrMsg('很好，接著把它寫完');
+}
+function wrDone(){
+  WQ.on=false;WQ.s++;WQ.p=0;WQ.miss=0;const c=wrC();
+  if(WQ.s<wrP().length){sfx('tick');wrMsg(`第 ${WQ.s+1} 筆`);wrBoard();return}
+  WQ.ok=true;wrBoard();sfx('level');wrMsg('寫得好！','good');say(wrSay(c));
+  wrT=setTimeout(()=>{
+    if(!WQ.r){WQ.r=1;wrNew();wrDraw();return}
+    const d=wrD();d.p[c]=1;save('kid.wri',d);WQ.r=0;WQ.i++;
+    if(WQ.i>=WQ.cs.length)wrFinish();else{wrNew();wrDraw();say(wrSay(wrC()))}
+  },1200);
+}
+function wrFinish(){
+  WQ.v='end';WQ.end=WQ.g?earn(WQ.cs.length*2,0,false,'w'+WQ.g,'這一排'):null;
+  wrDraw();$('wri').scrollTop=0;sfx('win');party();say('寫完了，你好棒！');
+}
+function wrDemo(){
+  wrStop();wrNew();WQ.demo=true;wrMsg('先看一次');let t0=0;wrBoard();
+  const f=t=>{if(!WQ.demo)return;t0=t0||t;const n=WQ.pts.length-1;WQ.p=Math.min(n,Math.round((t-t0)/14));wrInk();
+    if(WQ.p>=n&&t-t0>n*14+350){WQ.s++;WQ.p=0;t0=0;if(WQ.s>=wrP().length){wrBoard();wrA=0;wrT=setTimeout(()=>{WQ.demo=false;wrNew();wrMsg('換你寫');wrBoard()},700);return}wrBoard()}
+    wrA=requestAnimationFrame(f)};
+  wrA=requestAnimationFrame(f);
+}
+function openWri(){wrStop();WQ={v:'home'};wrDraw();$('wri').hidden=false;$('wri').scrollTop=0}
+function closeWri(){wrStop();WQ={v:'home'};$('wri').hidden=true}
+function wriClick(e){
+  const t=e.target;let x;
+  if(t.closest('#wriClose'))return closeWri();
+  if(t.closest('#wHome'))return openWri();
+  if(x=t.closest('[data-wc]'))return wrStart([x.dataset.wc],'');
+  if(x=t.closest('[data-wg]'))return wrStart(WRG.find(g=>g.id===x.dataset.wg).c,x.dataset.wg);
+  if(t.closest('#wAgain'))return wrStart(WQ.cs,WQ.g);
+  if(WQ.v!=='w'||WQ.ok)return;
+  if(t.closest('#wHear'))return say(wrSay(wrC()));
+  if(t.closest('#wDemo'))return wrDemo();
+  if(t.closest('#wRe')){wrStop();wrNew();wrMsg('');wrBoard()}
+}
+$('wri').addEventListener('pointerdown',wrDown);$('wri').addEventListener('pointermove',wrGo);
+$('wri').addEventListener('pointerup',wrUp);$('wri').addEventListener('pointercancel',wrUp);
 
 /* 金幣：賺的、餵的、換的分開存，兩台裝置同時用才不會互相蓋掉 */
 const COI='<svg class="coi" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffc81f" stroke="#c98a00" stroke-width="3"/><path d="M20 9l3.3 6.9 7.5 1-5.500 5.200 1.400 7.500-6.700-3.700-6.700 3.700 1.400-7.500-5.500-5.200 7.500-1z" fill="#fff3b0"/></svg>';
@@ -1129,7 +1321,7 @@ function coinDraw(){
   }else if(C.gate){
     body=`<div class="msec gate" data-nozy><form id="gateF"><p>爸媽專區：請回答</p><p><span style="font-size:34px">${C.gate[0]} × ${C.gate[1]} =</span><input id="gateIn" inputmode="numeric" autocomplete="off" aria-label="答案"></p><button class="go" type="submit">確定</button></form></div>`;
   }else{
-    body=`<p class="cbal">${COI}<span data-nozy>${n}</span></p><p class="mh">玩「數一數」，就能賺金幣！</p>
+    body=`<p class="cbal">${COI}<span data-nozy>${n}</span></p><p class="mh">玩「數一數」和「寫一寫」，就能賺金幣！</p>
 <div class="ctabs t3"><button type="button" data-ctab="pet" aria-pressed="${C.tab==='pet'}">養寵物</button><button type="button" data-ctab="room" aria-pressed="${C.tab==='room'}"><span class="nb">寵物</span><span class="nb">房間</span></button><button type="button" data-ctab="rw" aria-pressed="${C.tab==='rw'}">換獎勵</button></div>`;
     if(C.tab==='room')body+=roomHtml(n);
     else if(C.tab==='pet'){
@@ -1496,8 +1688,10 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#ttBtn')){openTT();return}
   if(e.target.closest('#ttClose')){$('tt').hidden=true;return}
   if(e.target.closest('#coinBtn')){openCoin();return}
-  if(e.target.closest('[data-tocoin]')){$('mul').hidden=true;closeAdd();closeCnt();openCoin();return}
+  if(e.target.closest('[data-tocoin]')){$('mul').hidden=true;closeAdd();closeCnt();closeWri();openCoin();return}
   if(!$('coin').hidden&&e.target.closest('#coin')){coinClick(e);return}
+  if(e.target.closest('#wriBtn')){openWri();return}
+  if(!$('wri').hidden&&e.target.closest('#wri')&&!e.target.closest('[data-tocoin]')){wriClick(e);return}
   if(e.target.closest('#cntBtn')){openCnt();return}
   if(!$('cnt').hidden&&e.target.closest('#cnt')){cntClick(e);return}
   if(e.target.closest('#addBtn')){openAdd();return}
@@ -1535,7 +1729,7 @@ document.addEventListener('click',e=>{
   if(on){const it=L.flatMap(l=>l.items).find(x=>x.id===id);if(it)say(/^h\d+$/.test(id)?`${it.t}，完成！`:`${it.t}，放好了！`)}
   after(pc);
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('gn').hidden=true;$('tt').hidden=true;$('log').hidden=true;if(!$('coin').hidden)closeCoin();if(!$('add').hidden)closeAdd();if(!$('cnt').hidden)closeCnt();if(!$('mul').hidden){clearTimeout(mulReadT);$('mul').hidden=true}if(editI!=null){editI=null;render()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('gn').hidden=true;$('tt').hidden=true;$('log').hidden=true;if(!$('coin').hidden)closeCoin();if(!$('add').hidden)closeAdd();if(!$('cnt').hidden)closeCnt();if(!$('wri').hidden)closeWri();if(!$('mul').hidden){clearTimeout(mulReadT);$('mul').hidden=true}if(editI!=null){editI=null;render()}}});
 document.addEventListener('submit',e=>{
   if(e.target.id==='gateF'||e.target.id==='shopF'){coinSubmit(e);return}
   if(e.target.id==='hwEdit'){e.preventDefault();const v=$('hwEdIn').value.trim(),h=st.hw[editI];editI=null;if(v&&h&&v!==h.t){h.t=v;saveSt();toast('改好了！')}render();return}

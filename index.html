@@ -465,6 +465,15 @@ html:not(.ptt):not(.ttimg):has(.ttov:not([hidden]),.gn:not([hidden]),dialog[open
 html:not(.ptt):not(.ttimg):has(.ttov:not([hidden])) :is(.top,.map,.wrap){visibility:hidden}
 html:has(.ttov:not([hidden]),.gn:not([hidden]),dialog[open]) .map *{animation-play-state:paused!important}
 .room:not(.lock) .ri[aria-pressed=false]{touch-action:pan-y}
+.rpop{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:rgb(60 40 20/.5);touch-action:none}
+.rpop>div{width:min(100%,380px);padding:22px 18px;border-radius:26px;background:#fff;text-align:center}
+.room{isolation:isolate}
+.rpop img,.rpop .sw{display:block;width:170px;height:170px;margin:0 auto 10px;object-fit:contain;border-radius:20px}
+.rpop .mh{font-size:24px;margin:0 0 16px}
+.rpop .go{min-height:64px;padding:0 26px;font-size:26px}
+.rpop .mrow{justify-content:center}
+.qs.one .q .ic img,.hero img,.pk img{filter:none}
+.map.still *{animation-play-state:paused!important}
 </style>
 </head>
 <body class="zy">
@@ -610,6 +619,7 @@ function parseEv(txt){
   }
   return out.sort((x,y)=>x.d-y.d);
 }
+if(window.IntersectionObserver)new IntersectionObserver(a=>a.forEach(x=>x.target.classList.toggle('still',!x.isIntersecting))).observe(document.getElementById('map'));
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const SYNC_LOCAL=new Set(['kid.snd','kid.zy','kid.mode']);
 const LSJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
@@ -1411,8 +1421,8 @@ function roomHtml(n){
   const r=roomD(),own=furnD(),R=C.rm=C.rm||{cat:'furn',sel:null,buy:null};
   if(R.sel&&!r.l.some(x=>x.i===R.sel))R.sel=null;
   const b=R.buy&&thg(R.buy),s=R.sel&&rSrc(R.sel);
-  const tool=b?`<span class="mh">要用 <span data-nozy>${COI}${b.c}</span> ${b.id.startsWith('sp_')?'打開':'買'}${esc(b.n)}嗎？</span><button class="go" type="button" data-rt="yes">${b.id.startsWith('sp_')?'打開！':'買！'}</button><button class="go alt" type="button" data-rt="nah">先不要</button>`
-    :s?`<button class="go alt" type="button" data-rt="big">變大</button><button class="go alt" type="button" data-rt="small">變小</button><button class="go alt" type="button" data-rt="flip">轉方向</button><button class="go" type="button" data-rt="off">收起來</button><button class="go ok" type="button" data-rt="lock">固定好了</button>`
+  const nd=R.need&&thg(R.need),pb=b||nd,pop=pb?`<div class="rpop" role="dialog" aria-modal="true"><div>${pb.src?`<img src="${pb.src}" alt="">`:pb.s?`<span class="sw" style="background:${pb.s}"></span>`:''}${b?`<p class="mh">要用 <span data-nozy>${COI}${b.c}</span> ${b.id.startsWith('sp_')?'打開':'買'}${esc(b.n)}嗎？</p><div class="mrow"><button class="go" type="button" data-rt="yes">${b.id.startsWith('sp_')?'打開！':'買！'}</button><button class="go alt" type="button" data-rt="nah">先不要</button></div>`:`<p class="mh">${esc(nd.n)}要 <span data-nozy>${COI}${nd.c}</span>，還差 <span data-nozy>${Math.max(0,nd.c-n)}</span> 個金幣。再去練習就有了！</p><div class="mrow"><button class="go" type="button" data-rt="nah">知道了</button></div>`}</div></div>`:'';
+  const tool=s?`<button class="go alt" type="button" data-rt="big">變大</button><button class="go alt" type="button" data-rt="small">變小</button><button class="go alt" type="button" data-rt="flip">轉方向</button><button class="go" type="button" data-rt="off">收起來</button><button class="go ok" type="button" data-rt="lock">固定好了</button>`
     :!r.l.length?`<p class="mh">從下面挑東西，放進${esc(spNow().n)}吧！</p>`
     :R.edit?`<p class="mh">先點一下東西，再拖到喜歡的地方！</p><button class="go ok" type="button" data-rt="lock">固定好了</button>`
     :`<p class="mh">東西都固定好了，不會跑掉。</p><button class="go alt" type="button" data-rt="edit">移動東西</button>`;
@@ -1427,12 +1437,12 @@ function roomHtml(n){
   const sp=spNow(),W=owns(r.w,own)||r.w===sp.w?thg(r.w):WALL[0],F=owns(r.f,own)||r.f===sp.f?thg(r.f):FLOOR[0];
   const spBar=`<div class="rsp">${SPS.map(x=>`<button type="button" data-sp="${x.id}" aria-pressed="${sp.id===x.id}">${spOpen(x,own)?'':'🔒 '}${x.n}</button>`).join('')}</div>`;
   return `<div class="msec">${spBar}<div class="room${R.edit?'':' lock'}" id="room"><div class="wl" style="background:${W.s}"></div><div class="fl" style="background:${F.s}"></div>${r.l.map(x=>{const t=rSrc(x.i);return `<button type="button" class="ri${x.fx?' fx':''}" data-ri="${x.i}" aria-pressed="${R.sel===x.i}" aria-label="${esc(t.n)}" style="${rSty(x,t)}"><img src="${t.src}" alt="" draggable="false"${t.k==='rug'?' class="rug"':''}></button>`}).join('')}</div><div class="rtool">${tool}</div></div>
-<div class="msec"><div class="rcat">${cats.map(([k,t])=>`<button type="button" data-rcat="${k}" aria-pressed="${R.cat===k}">${t}</button>`).join('')}</div><div class="picks">${list}</div>${R.cat==='pet'&&!pets.length?'<p class="mh">先去「養寵物」選一隻寵物，牠就能住進來！</p>':''}</div>`;
+<div class="msec"><div class="rcat">${cats.map(([k,t])=>`<button type="button" data-rcat="${k}" aria-pressed="${R.cat===k}">${t}</button>`).join('')}</div><div class="picks">${list}</div>${R.cat==='pet'&&!pets.length?'<p class="mh">先去「養寵物」選一隻寵物，牠就能住進來！</p>':''}</div>${pop}`;
 }
 const rClamp=(v,a,b)=>Math.min(b,Math.max(a,Math.round(v*10)/10));
 function roomPut(id){
   const t=rSrc(id),r=roomD();if(!t||r.l.some(x=>x.i===id))return;
-  const k=r.l.length;r.l.push({i:id,x:20+(k*31)%61,y:t.k==='wall'?38:t.k==='rug'?92:74+(k*7)%20,s:1});
+  const k=r.l.length;r.l.push({i:id,x:30+(k*17)%41,y:t.k==='wall'?38:t.k==='rug'?92:96,s:1});
   save(RK(),r);C.rm.sel=id;C.rm.edit=true;
 }
 function roomClick(e){
@@ -1441,13 +1451,13 @@ function roomClick(e){
   if(x=t.closest('[data-rcat]')){R.cat=x.dataset.rcat;R.buy=null;keepTop();return true}
   if(x=t.closest('[data-sp]')){const sp=SPS.find(y=>y.id===x.dataset.sp);R.sel=R.buy=null;R.edit=false;
     if(spOpen(sp)){save('kid.sp',sp.id);sfx('tick');say(sp.n);keepTop();return true}
-    if(coins()<sp.c){toast('金幣還不夠，再去練習吧！');say('金幣還不夠，再去練習吧');keepTop();return true}
-    R.buy='sp_'+sp.id;say('要打開'+sp.n+'嗎');keepTop();return true}
+    if(coins()<sp.c){R.need='sp_'+sp.id;say('金幣還不夠，再去練習吧');keepTop();return true}
+    R.buy='sp_'+sp.id;R.pt=Date.now();say('要打開'+sp.n+'嗎');keepTop();return true}
   if(x=t.closest('[data-ri]')){if(!R.edit){const i=x.dataset.ri;if(i.startsWith('pet:'))say('你好，我是'+rSrc(i).n);return true}if(!e.detail){R.sel=R.sel===x.dataset.ri?null:x.dataset.ri;R.buy=null;keepTop();const b=$('coin').querySelector(`[data-ri="${x.dataset.ri}"]`);if(b)b.focus()}return true}
   if(t.closest('#room')){if(Date.now()-RDt<400)return true;if(R.sel||R.buy){R.sel=R.buy=null;keepTop()}return true}
   if(x=t.closest('[data-rf]')){
     const id=x.dataset.rf,bg=WALL.some(y=>y.id===id)?'w':FLOOR.some(y=>y.id===id)?'f':'';R.buy=null;
-    if(!id.startsWith('pet:')&&!owns(id)&&!(bg&&(id===spNow().w||id===spNow().f))){const g=thg(id);if(coins()<g.c){toast('金幣還不夠，再去練習吧！');say('金幣還不夠，再去練習吧');return true}R.buy=id;R.sel=null;R.gt=Date.now();say('要買'+g.n+'嗎');keepTop();roomSee();return true}
+    if(!id.startsWith('pet:')&&!owns(id)&&!(bg&&(id===spNow().w||id===spNow().f))){const g=thg(id);if(coins()<g.c){R.need=id;say('金幣還不夠，再去練習吧');keepTop();return true}R.buy=id;R.sel=null;R.pt=Date.now();say('要買'+g.n+'嗎');keepTop();return true}
     const r=roomD();
     if(bg){r[bg]=id;save(RK(),r);sfx('tick')}
     else if(r.l.some(y=>y.i===id)){R.sel=id}
@@ -1456,12 +1466,12 @@ function roomClick(e){
   }
   if(x=t.closest('[data-rt]')){
     const a=x.dataset.rt;
-    if(a==='nah'){R.buy=null;keepTop();return true}
-    if(a==='yes'){
+    if(a==='nah'){R.buy=R.need=null;keepTop();return true}
+    if(a==='yes'){if(Date.now()-(R.pt||0)<300)return true;
       const g=thg(R.buy),f=furnD();R.buy=null;R.gt=Date.now();if(!g||f[g.id]!=null||coins()<g.c){keepTop();return true}
       f[g.id]=g.c;save('kid.furn',f);
       if(g.id.startsWith('sp_'))save('kid.sp',g.id.slice(3));else if(g.s){const r=roomD();r[g.id[0]]=g.id;save(RK(),r)}else roomPut(g.id);
-      sfx('level');const op=g.id.startsWith('sp_');say((op?'打開':'買到')+g.n+'了');toast((op?'打開':'買到')+g.n+'了！');keepTop();return true;
+      sfx('level');const op=g.id.startsWith('sp_');say((op?'打開':'買到')+g.n+'了');toast((op?'打開':'買到')+g.n+'了！');keepTop();roomSee();return true;
     }
     if(a==='edit'){R.edit=true;sfx('tick');say('可以移動了');keepTop();return true}
     if(a==='lock'){R.edit=false;R.sel=null;sfx('tick');say('固定好了');keepTop();return true}
@@ -1475,7 +1485,7 @@ function roomClick(e){
   return false;
 }
 /* 挑了東西就捲回房間，看得到放在哪 */
-function roomSee(){const m=$('room'),c=$('coin');if(m&&m.getBoundingClientRect().top<0)c.scrollTop+=m.getBoundingClientRect().top-12}
+function roomSee(){const m=$('room'),c=$('coin');if(m&&(m.getBoundingClientRect().top<0||m.getBoundingClientRect().bottom>c.clientHeight))c.scrollTop+=m.getBoundingClientRect().top-12}
 let RD=null,RDt=0;
 $('coin').addEventListener('pointerdown',e=>{
   const b=e.target.closest('[data-ri]');if(!b||RD||e.button||!C.rm||!C.rm.edit)return;

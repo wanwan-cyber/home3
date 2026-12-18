@@ -1460,7 +1460,9 @@ const owns=(id,f)=>{const t=thg(id);return !!t&&(!t.c||(f||furnD())[id]!=null)};
 /* 養過（餵過）的寵物都可以進房間 */
 const rPets=()=>{const p=petD();return PETS.filter(x=>p.done[x.id]||p.f[x.id]||p.cur===x.id).map(x=>{const g=p.done[x.id]||(p.f[x.id]||0)>=50;return {id:'pet:'+x.id,n:x.n,src:g?x.g:x.b,w:g?21:16}})};
 function rSrc(i){if(i.startsWith('pet:')){const x=petOf(i.slice(4));if(!x)return null;return rPets().find(y=>y.id===i)||null}return FURN.find(x=>x.id===i)||null}
-const rZ=(x,t)=>t.k==='wall'?1:t.k==='rug'?2:10+Math.round(x.y*10);
+/* 寵物和小用品（碗、骨頭…）永遠在房子、家具前面 */
+const rTop=t=>t.id.startsWith('pet:')||t.id==='blanket'||(t.c2==='gear'&&t.w<14);
+const rZ=(x,t)=>t.k==='wall'?1:t.k==='rug'?2:(rTop(t)?2010:10)+Math.round(x.y*10);
 const rSty=(x,t)=>`left:${x.x}%;top:${x.y}%;width:${(t.w*x.s).toFixed(2)}%;z-index:${rZ(x,t)}`;
 const CATS=[['furn','家具'],['toy','玩具'],['deco','裝飾'],['gard','花園'],['pfurn','寵物家具'],['gear','寵物用品'],['pet','寵物'],['bg','牆壁地板']];
 function roomHtml(n){

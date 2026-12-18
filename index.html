@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>幼稚園的小書包</title>
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="apple-touch-icon" href="dino-180.png">
+<link rel="icon" type="image/png" href="dino-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -459,6 +459,12 @@ html.ttimg .ttact,html.ttimg .ttnote{display:none!important}html.ttimg .ttov{pos
 .wrb .wa{stroke:#e8483b;stroke-width:2.6}
 .wrw .amsg{min-height:1.9em}
 
+
+.ttov,dialog{overscroll-behavior:contain}
+html:not(.ptt):not(.ttimg):has(.ttov:not([hidden]),.gn:not([hidden]),dialog[open]){overflow:hidden}
+html:not(.ptt):not(.ttimg):has(.ttov:not([hidden])) :is(.top,.map,.wrap){visibility:hidden}
+html:has(.ttov:not([hidden]),.gn:not([hidden]),dialog[open]) .map *{animation-play-state:paused!important}
+.room:not(.lock) .ri[aria-pressed=false]{touch-action:pan-y}
 </style>
 </head>
 <body class="zy">
@@ -1408,7 +1414,7 @@ function roomHtml(n){
   const tool=b?`<span class="mh">要用 <span data-nozy>${COI}${b.c}</span> ${b.id.startsWith('sp_')?'打開':'買'}${esc(b.n)}嗎？</span><button class="go" type="button" data-rt="yes">${b.id.startsWith('sp_')?'打開！':'買！'}</button><button class="go alt" type="button" data-rt="nah">先不要</button>`
     :s?`<button class="go alt" type="button" data-rt="big">變大</button><button class="go alt" type="button" data-rt="small">變小</button><button class="go alt" type="button" data-rt="flip">轉方向</button><button class="go" type="button" data-rt="off">收起來</button><button class="go ok" type="button" data-rt="lock">固定好了</button>`
     :!r.l.length?`<p class="mh">從下面挑東西，放進${esc(spNow().n)}吧！</p>`
-    :R.edit?`<p class="mh">用手指拖拖看，把東西擺到喜歡的地方！</p><button class="go ok" type="button" data-rt="lock">固定好了</button>`
+    :R.edit?`<p class="mh">先點一下東西，再拖到喜歡的地方！</p><button class="go ok" type="button" data-rt="lock">固定好了</button>`
     :`<p class="mh">東西都固定好了，不會跑掉。</p><button class="go alt" type="button" data-rt="edit">移動東西</button>`;
   const tile=(t,on,bg)=>{const o=t.id.startsWith('pet:')||owns(t.id,own)||(bg&&(t.id===spNow().w||t.id===spNow().f)),ok=o||n>=t.c;
     return `<button type="button" data-rf="${t.id}" class="${on?'on':''}${ok?'':' no'}" aria-pressed="${on}">${bg?`<span class="sw" style="background:${t.s}"></span>`:`<img src="${t.src}" alt="">`}<span>${esc(t.n)}</span>${on?`<span class="st">${bg?'用這個':'在'+spNow().n+'裡'}</span>`:o?`<span class="st">${bg?'換這個':'放進去'}</span>`:ok?`<span class="st c" data-nozy>${COI}${t.c}</span>`:`<span class="st c"><span data-nozy>${COI}${t.c}</span></span><span class="st">還差 ${t.c-n} 個</span>`}</button>`};
@@ -1431,6 +1437,7 @@ function roomPut(id){
 }
 function roomClick(e){
   const t=e.target,R=C.rm;let x;if(!R)return false;
+  if(t.closest('#room,[data-rt],[data-rf]')){const n=Date.now();if(n-(R.gt||0)<700){R.gt=n;return true}}
   if(x=t.closest('[data-rcat]')){R.cat=x.dataset.rcat;R.buy=null;keepTop();return true}
   if(x=t.closest('[data-sp]')){const sp=SPS.find(y=>y.id===x.dataset.sp);R.sel=R.buy=null;R.edit=false;
     if(spOpen(sp)){save('kid.sp',sp.id);sfx('tick');say(sp.n);keepTop();return true}
@@ -1440,18 +1447,18 @@ function roomClick(e){
   if(t.closest('#room')){if(Date.now()-RDt<400)return true;if(R.sel||R.buy){R.sel=R.buy=null;keepTop()}return true}
   if(x=t.closest('[data-rf]')){
     const id=x.dataset.rf,bg=WALL.some(y=>y.id===id)?'w':FLOOR.some(y=>y.id===id)?'f':'';R.buy=null;
-    if(!id.startsWith('pet:')&&!owns(id)&&!(bg&&(id===spNow().w||id===spNow().f))){const g=thg(id);if(coins()<g.c){toast('金幣還不夠，再去練習吧！');say('金幣還不夠，再去練習吧');return true}R.buy=id;R.sel=null;say('要買'+g.n+'嗎');keepTop();roomSee();return true}
+    if(!id.startsWith('pet:')&&!owns(id)&&!(bg&&(id===spNow().w||id===spNow().f))){const g=thg(id);if(coins()<g.c){toast('金幣還不夠，再去練習吧！');say('金幣還不夠，再去練習吧');return true}R.buy=id;R.sel=null;R.gt=Date.now();say('要買'+g.n+'嗎');keepTop();roomSee();return true}
     const r=roomD();
     if(bg){r[bg]=id;save(RK(),r);sfx('tick')}
     else if(r.l.some(y=>y.i===id)){R.sel=id}
-    else{roomPut(id);sfx('tick')}
+    else{roomPut(id);R.gt=Date.now();sfx('tick')}
     keepTop();roomSee();return true;
   }
   if(x=t.closest('[data-rt]')){
     const a=x.dataset.rt;
     if(a==='nah'){R.buy=null;keepTop();return true}
     if(a==='yes'){
-      const g=thg(R.buy),f=furnD();R.buy=null;if(!g||f[g.id]!=null||coins()<g.c){keepTop();return true}
+      const g=thg(R.buy),f=furnD();R.buy=null;R.gt=Date.now();if(!g||f[g.id]!=null||coins()<g.c){keepTop();return true}
       f[g.id]=g.c;save('kid.furn',f);
       if(g.id.startsWith('sp_'))save('kid.sp',g.id.slice(3));else if(g.s){const r=roomD();r[g.id[0]]=g.id;save(RK(),r)}else roomPut(g.id);
       sfx('level');const op=g.id.startsWith('sp_');say((op?'打開':'買到')+g.n+'了');toast((op?'打開':'買到')+g.n+'了！');keepTop();return true;
@@ -1462,7 +1469,7 @@ function roomClick(e){
     if(a==='big')o.s=Math.min(1.8,+(o.s+.15).toFixed(2));
     if(a==='small')o.s=Math.max(.55,+(o.s-.15).toFixed(2));
     if(a==='flip')o.fx=o.fx?0:1;
-    if(a==='off'){r.l.splice(i,1);R.sel=null;sfx('undo')}
+    if(a==='off'){r.l.splice(i,1);R.sel=null;R.gt=Date.now();sfx('undo');toast('收起來了，想要再按「放進去」')}
     save(RK(),r);keepTop();return true;
   }
   return false;
@@ -1488,7 +1495,7 @@ function roomDrop(e){
   else{const i=d.o.i;C.rm.sel=C.rm.sel===i?null:i;if(i.startsWith('pet:')&&C.rm.sel)say('你好，我是'+rSrc(i).n)}
   C.rm.buy=null;setTimeout(()=>{if(!$('coin').hidden&&C.tab==='room'&&!C.par&&!C.gate)keepTop()},40);
 }
-$('coin').addEventListener('pointerup',roomDrop);$('coin').addEventListener('pointercancel',roomDrop);
+$('coin').addEventListener('pointerup',roomDrop);$('coin').addEventListener('pointercancel',e=>{if(!RD||e.pointerId!==RD.id)return;const d=RD;RD=null;d.o.x=d.ox;d.o.y=d.oy;d.b.classList.remove('drag');d.b.style.cssText=rSty(d.o,rSrc(d.o.i))});
 $('coin').addEventListener('keydown',e=>{
   const b=C.rm&&C.rm.edit&&e.target.closest('[data-ri]'),k={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(!b||!k)return;
   e.preventDefault();const r=roomD(),o=r.l.find(x=>x.i===b.dataset.ri);if(!o)return;

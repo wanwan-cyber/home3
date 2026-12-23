@@ -383,6 +383,84 @@ dialog::backdrop{background:rgb(0 0 0 / .45)}
 html.ttimg .ttact,html.ttimg .ttnote{display:none!important}html.ttimg .ttov{position:static;padding:24px}html.ttimg body>*:not(#tt){display:none!important}
 @media print{.th.td{background:#e9a77f;box-shadow:none}.tc.td{outline:0}@page{size:A4 portrait;margin:10mm}html.ptt body>*:not(#tt){display:none!important}html.ptt #tt{position:static;padding:0;background:#fff}html.ptt .ttb{box-shadow:none}.ttact,.ttnote{display:none!important}}
 #coin{overflow-anchor:none}
+/*BF*//* 動腦遊戲 */
+html .go#bfBtn{min-width:110px;padding:9px 12px 8px;font-size:18px;line-height:1.35;text-align:center;border-radius:20px;background:#ff8a3d;box-shadow:0 4px 0 #cf6420;color:#fff;white-space:normal}
+html .go#bfBtn::before{content:"";display:block;width:62px;height:62px;margin:0 auto 3px;background:center/contain no-repeat}
+#bf .bfl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+#bf .bfl button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;border-radius:22px;border:3px solid #ead7b8;background:#fffaf0;cursor:pointer;box-shadow:0 4px 0 #ead7b8;color:#4a362a;font:inherit}
+#bf .bfl button:active,#bf .bopt button:active,#bf .bwm button:active{transform:translateY(3px);box-shadow:none}
+#bf .bnm{font-size:24px;font-weight:800}
+#bf .bds{font-size:16px;color:#7a6250}
+#bf .bk{font-size:14px;font-weight:800;color:#fff;background:#9b59d0;border-radius:12px;padding:2px 10px}
+#bf .bst{font-size:22px;color:#ffb800;letter-spacing:2px}#bf .bst i{font-style:normal;color:#e5dccb}
+#bf .bup{font-size:15px;font-weight:800;color:#fff;background:#ff8a3d;border-radius:12px;padding:2px 10px}#bf .bup.dn{background:#2f7de1}
+#bf .bic{display:flex;gap:6px;justify-content:center;align-items:center;height:64px}
+#bf .bic img,#bf .bic svg{height:100%;width:auto;max-width:64px;object-fit:contain}
+#bf .bic .bn,#bf .bic .bp{position:relative;display:flex;flex-direction:column;align-items:center;height:100%}
+#bf .bic.big{height:auto;gap:18px;margin:6px 0 4px;align-items:flex-start}
+#bf .bic.big img,#bf .bic.big svg{height:110px;max-width:120px}
+#bf .bic.big .bn,#bf .bic.big .bp{height:auto;gap:4px}
+#bf .bic .bn b{position:absolute;top:-6px;left:-6px;width:34px;height:34px;border-radius:50%;background:#ff8a3d;color:#fff;font-size:20px;display:grid;place-items:center}
+#bf .bic em{font-style:normal;font-weight:800;font-size:20px;color:#17a05a}
+#bf .bic .bx em{color:#e8483b}
+#bf .bic .bx::after{content:"";position:absolute;left:50%;top:0;width:min(100%,64px);aspect-ratio:1;transform:translateX(-50%);border:5px solid #e8483b;border-radius:50%;background:linear-gradient(45deg,transparent 45%,#e8483b 45% 55%,transparent 55%);box-sizing:border-box}
+#bf .bic.big .bx::after{width:110px}
+#bf .bic .ar{font-size:40px;color:#ff8a3d;align-self:center}
+#bf .bq .cqt{font-size:clamp(22px,3.4vw,30px)}
+/* 記憶順序 */
+#bf .bwm{display:grid;gap:12px;justify-content:center;grid-template-columns:repeat(3,minmax(0,150px));margin-top:8px}
+#bf .bwm button{position:relative;aspect-ratio:1;border-radius:22px;border:4px solid #ead7b8;background:#fff;cursor:pointer;box-shadow:0 4px 0 #ead7b8;padding:10px;display:grid;place-items:center;transition:transform .15s,background .15s}
+#bf .bwm.look button{opacity:.55;cursor:default}
+#bf .bwm button.on{opacity:1;background:#fff1a8;border-color:#ffb800;transform:scale(1.1);box-shadow:0 0 0 6px #ffe27a}
+#bf .bwm button.tp{border-color:#2f7de1;background:#eaf3ff}
+#bf .bwm button.good{border-color:#17a05a;background:#eafbe9}
+#bf .bwm button.bad{border-color:#e8483b;background:#ffeceb}
+#bf .bwm img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#bf .bwm b{position:absolute;top:-10px;left:-10px;width:40px;height:40px;border-radius:50%;background:#2f7de1;color:#fff;font-size:24px;display:grid;place-items:center}
+/* 小心別按 */
+#bf .bgo{display:grid;place-items:center;width:min(62vw,290px);aspect-ratio:1;margin:8px auto 0;border-radius:32px;border:6px solid #ead7b8;background:#fff;cursor:pointer;box-shadow:0 6px 0 #ead7b8;padding:16px;font:inherit}
+#bf .bgo img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#bf .bgo b{font-size:40px;color:#c98a00}
+#bf .bgo.good,#bf .bgo.keep{border-color:#17a05a;background:#eafbe9}
+#bf .bgo.bad,#bf .bgo.slow{border-color:#e8483b;background:#ffeceb}
+/* 顛倒國 */
+#bf .bstim{width:min(40vw,190px);aspect-ratio:1;margin:4px auto;border-radius:30px;background:#fff6d6;border:4px solid #ead7b8;display:grid;place-items:center;padding:12px;overflow:hidden}
+#bf .bstim.moon{background:#2b3a67;border-color:#1c274a}
+#bf .bstim svg{width:90%;height:90%}
+#bf .bstim img{object-fit:contain}
+#bf img.bbig{width:95%;height:95%}#bf img.bsml{width:38%;height:38%}
+#bf .bopt{display:grid;grid-template-columns:repeat(2,minmax(0,170px));gap:20px;justify-content:center;margin-top:10px}
+#bf .bopt button{aspect-ratio:1;border-radius:24px;border:4px solid #ead7b8;background:#fff;cursor:pointer;box-shadow:0 4px 0 #ead7b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:#4a362a;font:inherit}
+#bf .bopt button svg{width:72%;height:72%}
+#bf .bopt button img{height:72%;object-fit:contain;pointer-events:none}
+#bf .bopt button img.bsml{height:30%;width:auto;margin:21% 0}
+#bf .bopt button em{font-style:normal;font-size:22px;font-weight:800}
+#bf .bopt button.good{border-color:#17a05a;background:#eafbe9}
+#bf .bopt button.bad{border-color:#e8483b;background:#ffeceb}
+#bf .bopt button.hint{animation:bhint .9s ease-in-out infinite}
+@keyframes bhint{50%{transform:scale(1.07);border-color:#ffc81f}}
+#bf .btm{height:12px;border-radius:6px;background:#ead7b8;max-width:340px;margin:6px auto 0;overflow:hidden}
+#bf .btm i{display:block;height:100%;background:#ff8a3d;animation:btm linear forwards}
+@keyframes btm{from{width:100%}to{width:0}}
+/* 換規則 */
+#bf .bru{display:block;width:max-content;max-width:100%;margin:4px auto;padding:4px 18px;border-radius:16px;font-size:22px;font-weight:800;color:#fff}
+#bf .bru.c{background:linear-gradient(90deg,#e8483b,#ff8a3d,#17a05a,#2f7de1,#9b59d0)}
+#bf .bru.s{background:#4a362a}
+#bf .bcard{width:min(38vw,170px);aspect-ratio:1;margin:6px auto;background:#fff;display:grid;place-items:center;padding:14px;box-sizing:border-box}
+#bf .bcard.fc{border:12px solid;border-image:linear-gradient(135deg,#e8483b,#ffc81f,#17a05a,#2f7de1,#9b59d0) 1}
+#bf .bcard.fs{border:12px solid #4a362a}
+#bf .bcard svg{width:100%;height:100%}
+#bf .bsw{padding:20px;border-radius:24px;text-align:center;animation:bpop .4s ease-out}
+#bf .bsw.c{background:#fff4c9}#bf .bsw.s{background:#efe7db}
+#bf .bswi{display:flex;gap:16px;justify-content:center;height:100px;margin:8px 0}
+#bf .bswi i{width:100px;border-radius:50%;border:4px solid #4a362a}
+#bf .bswi svg{height:100%;width:auto}
+@keyframes bpop{from{transform:scale(.7);opacity:0}}
+@media(max-width:600px){#bf .bwm{gap:8px}#bf .bopt{gap:12px}}
+@media(min-width:700px){#bf .ttb{max-width:1000px}#bf .ttb.quiz .tthd{display:none}}
+@media(min-width:700px) and (max-height:900px){#bf .bwm{grid-template-columns:repeat(3,minmax(0,128px))}#bf .bwm.n6{grid-template-columns:repeat(3,minmax(0,150px))}}
+#bf .pg{text-align:center}
+/*BF-END*/
 /* 中班：一關一張大圖 */
 .qs.one{grid-template-columns:minmax(0,360px);justify-content:center}
 .qs.one .q{flex-direction:column;justify-content:center;gap:10px;min-height:0;padding:22px 16px 18px;font-size:34px;font-weight:800;text-align:center}
@@ -511,6 +589,7 @@ html.ttimg .ttact,html.ttimg .ttnote{display:none!important}html.ttimg .ttov{pos
 .wvz .wvd{position:absolute;left:0;right:0;top:-.72em;text-align:center;font-style:normal;color:#9e8570}
 @media(prefers-reduced-motion:reduce){.wvp{animation:none}}
 
+html .go#bfBtn{order:-1;min-width:132px;font-size:17px}html .go#bfBtn::before{width:76px;height:76px}
 /* 遊戲樂園＋每日任務 */
 html .go#gmBtn{min-width:132px;padding:9px 12px 7px;font-size:17px;line-height:1.35;text-align:center;border-radius:20px;order:-1;background:#9b59d0;box-shadow:0 4px 0 #6f3a9e}
 html .go#gmBtn::before{content:"";display:block;width:76px;height:76px;margin:0 auto 3px;background:center/contain no-repeat}
@@ -663,6 +742,7 @@ html .go[hidden]{display:none}
     <button class="go addb" id="cntBtn">數一數</button>
     <button class="go wrib" id="wriBtn">寫一寫</button>
     <button class="go" id="gmBtn">遊戲樂園</button>
+    <button class="go" id="bfBtn">動腦遊戲</button>
     <button class="go coinb" id="coinBtn">金幣小屋</button>
     <button class="go alt" id="speak">唸給我聽</button>
     <button class="go alt" id="reset">全部重來</button>
@@ -742,6 +822,7 @@ html .go[hidden]{display:none}
 <div class="ttov" id="gm" hidden></div>
 <div class="ttov" id="clk" hidden></div>
 <div class="ttov" id="coin" hidden></div>
+<div class="ttov" id="bf" hidden></div>
 <div class="toast" id="toast"></div>
 <div class="party" id="party"></div>
 
@@ -1787,6 +1868,174 @@ function roomHtml(n){
   return `<div class="msec">${spBar}<div class="room${R.edit?'':' lock'}" id="room"><div class="wl" style="background:${W.s}"></div><div class="fl" style="background:${F.s}"></div>${r.l.map(x=>{const t=rSrc(x.i);return `<button type="button" class="ri${x.fx?' fx':''}" data-ri="${x.i}" aria-pressed="${R.sel===x.i}" aria-label="${esc(t.n)}" style="${rSty(x,t)}"><img src="${t.src}" alt="" draggable="false"${t.k==='rug'?' class="rug"':''}></button>`}).join('')}</div><div class="rtool">${tool}</div></div>
 <div class="msec"><div class="rcat">${cats.map(([k,t])=>`<button type="button" data-rcat="${k}" aria-pressed="${R.cat===k}">${t}</button>`).join('')}</div><div class="picks">${list}</div>${R.cat==='pet'&&!pets.length?'<p class="mh">先去「養寵物」選一隻寵物，牠就能住進來！</p>':''}</div>${pop}`;
 }
+/*BF*//* 動腦遊戲（前額葉訓練，2026-12-23）
+   記憶順序＝工作記憶、小心別按＝忍住衝動、顛倒國＝反著做、換規則＝彈性切換。
+   每個 1～3 級；每天第一次打開時看前一天：平均錯 0～半題升一級、平均錯 3 題以上降一級（跟遊戲樂園一樣） */
+const BFK='kid.bf',BF0=1;
+const BFS=[{id:'wm',n:'記憶順序',d:'記住亮起來的順序',k:'記憶力'},{id:'gng',n:'小心別按',d:'看到小黃鴨才按',k:'忍耐力'},{id:'dn',n:'顛倒國',d:'看到太陽，按月亮',k:'控制力'},{id:'sw',n:'換規則',d:'比顏色？還是比形狀？',k:'變通力'}];
+const BPIC='berry cherry donut icecream cupcake lolly candy star melon sunflower mushroom balloon egg tea rocket rainbow whale butterfly panda ladybug octo penguin fox hedgehog duck frog squirrel owl turtle bee'.split(' ');
+const bPic=id=>(stkOf(id)||{}).src||'';
+const bImg=(id,c='')=>`<img class="${c}" src="${bPic(id)}" alt="" draggable="false">`;
+const bPick=(a,n)=>shuffle([...a]).slice(0,n);
+const BSUN=`<svg class="bsv" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#f0a000" stroke-width="7" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="50" y1="6" x2="50" y2="17" transform="rotate(${a} 50 50)"/>`).join('')}</g><circle cx="50" cy="50" r="26" fill="#ffc81f" stroke="#4a362a" stroke-width="4"/><circle cx="41" cy="47" r="3.2" fill="#4a362a"/><circle cx="59" cy="47" r="3.2" fill="#4a362a"/><path d="M41 57q9 8 18 0" fill="none" stroke="#4a362a" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+const BMOON=`<svg class="bsv" viewBox="0 0 100 100" aria-hidden="true"><path d="M58 8A42 42 0 1 0 92 70A34 34 0 0 1 58 8z" fill="#ffe27a" stroke="#4a362a" stroke-width="4" stroke-linejoin="round"/><path d="M34 56q5 4 10 0" fill="none" stroke="#4a362a" stroke-width="3.5" stroke-linecap="round"/><circle cx="80" cy="20" r="3.5" fill="#ffe27a"/><circle cx="88" cy="38" r="2.5" fill="#ffe27a"/></svg>`;
+const BSH={star:'<path d="M50 6l12.6 27.4 29.9 3.3-22.3 20.2 6.2 29.4L50 71.3 23.6 86.3l6.2-29.4L7.5 36.7l29.9-3.3z"/>',heart:'<path d="M50 88C20 66 6 50 6 32 6 18 17 9 29 9c9 0 16 5 21 13 5-8 12-13 21-13 12 0 23 9 23 23 0 18-14 34-44 56z"/>'};
+const BCO={red:'#e8483b',blue:'#2f7de1',gray:'#d9cfc0'};
+const bShape=(c,s)=>`<svg class="bsh" viewBox="0 0 100 100" aria-hidden="true"><g fill="${BCO[c]}" stroke="#4a362a" stroke-width="4" stroke-linejoin="round">${BSH[s]}</g></svg>`;
+const SWT=[{c:'red',s:'star'},{c:'blue',s:'heart'}],DNA={sun:'moon',moon:'sun',big:'small',small:'big'};
+const bfD=()=>{const d=load(BFK,{}),k=key(new Date());d.lv=d.lv||{};d.res=d.res||{};d.up=d.up||{};
+  if(d.day!==k){d.up={};if(d.day)for(const g in d.res){const [m,r]=d.res[g];if(!r)continue;const a=m/r,l=d.lv[g]||BF0,n=a<=.5?Math.min(3,l+1):a>=3?Math.max(1,l-1):l;if(n!==l){d.lv[g]=n;d.up[g]=n>l?1:-1}}
+    d.res={};d.day=k;save(BFK,d)}
+  return d};
+const bfLv=g=>bfD().lv[g]||BF0;
+let B={v:'home'},bT=[];
+const bLater=(f,ms)=>bT.push(setTimeout(f,ms));
+const bClr=()=>{bT.forEach(clearTimeout);bT=[]};
+
+/* 規則（唸給小朋友聽） */
+function bRule(){const g=B.g,l=B.lv;
+  if(g==='wm')return '看好圖片亮起來的順序，再照一樣的順序點一次';
+  if(g==='gng')return l===3?'看到小黃鴨就趕快按！看到別的動物，要忍住不要按':'看到小黃鴨就趕快按！看到青蛙，要忍住不要按';
+  if(g==='dn')return l===3?'顛倒國要反著按：看到太陽按月亮，看到月亮按太陽；看到大草莓按小，看到小草莓按大':'顛倒國要反著按：看到太陽，就按月亮；看到月亮，就按太陽';
+  return l===3?'看卡片的框框：彩色框就比顏色，黑色框就比形狀':'先玩顏色遊戲，一樣顏色的放一起。等一下會換規則喔';
+}
+function bfStart(g){bClr();B={v:'play',g,lv:bfLv(g),ph:'intro',i:0,n:0,wr:0};bfDraw();$('bf').scrollTop=0;bLater(()=>say(bRule()),300)}
+function bGo(){
+  bClr();const g=B.g,l=B.lv;B.i=0;B.wr=0;B.res=null;
+  if(g==='wm'){B.tiles=bPick(BPIC,l===1?6:9);B.lens=[[2,2,3,3,3,3],[3,3,4,4,4,4],[4,4,5,5,5,5]][l-1];B.n=B.lens.length;return wmRound()}
+  if(g==='gng'){
+    B.n=l===1?14:16;const k=Math.round(B.n*[.25,.3,.35][l-1]);
+    B.tr=shuffle([...Array(k).fill(0),...Array(B.n-k).fill(1)]).map(go=>go?'duck':l===3?bPick(['frog','penguin','hedgehog','owl'],1)[0]:'frog');
+    if(B.tr[0]!=='duck'){const j=B.tr.indexOf('duck');[B.tr[0],B.tr[j]]=[B.tr[j],B.tr[0]]}
+    B.dur=[2200,1600,1150][l-1];B.ph='ready';bfDraw();say('準備好了嗎？開始！');return bLater(gngNext,1700)}
+  if(g==='dn'){B.n=12;B.tr=shuffle(l===3?['sun','sun','sun','moon','moon','moon','big','big','big','small','small','small']:[...Array(6).fill('sun'),...Array(6).fill('moon')]);B.lim=l===1?0:l===2?3000:4000;return dnShow()}
+  B.n=l===1?10:12;B.rule=Array.from({length:B.n},(_,j)=>l===1?(j<5?'c':'s'):l===2?(Math.floor(j/3)%2?'s':'c'):(Math.random()<.5?'c':'s'));
+  B.cards=shuffle(B.rule.map((_,j)=>j%2?{c:'blue',s:'star'}:{c:'red',s:'heart'}));swShow();
+}
+function bNext(){B.i++;B.res=null;B.pick=null;if(B.i>=B.n)return bFinish();if(B.g==='wm')wmRound();else if(B.g==='dn')dnShow();else if(B.g==='sw')swShow()}
+
+/* 記憶順序 */
+function wmRound(){B.seq=bPick([...B.tiles.keys()],B.lens[B.i]);B.fail=0;B.res=null;wmShow()}
+function wmShow(){
+  B.ph='show';B.on=-1;B.tap=[];B.res=null;bfDraw();say('看好喔');let t=1000;
+  B.seq.forEach(k=>{bLater(()=>{B.on=k;sfx('tick');bfDraw()},t);bLater(()=>{B.on=-1;bfDraw()},t+700);t+=950});
+  bLater(()=>{B.ph='tap';bfDraw();say('換你點')},t+150);
+}
+function wmTap(k){
+  if(B.ph!=='tap')return;const want=B.seq[B.tap.length];B.tap.push(k);
+  if(k===want){sfx('tick');if(B.tap.length===B.seq.length){B.ph='wait';B.res='good';sfx('level');say('答對了！');bfDraw();bLater(bNext,1300)}else bfDraw();return}
+  B.fail++;B.res='bad';B.ph='wait';sfx('undo');
+  if(B.fail<2){say('不對喔，再看一次');bfDraw();bLater(wmShow,1500)}
+  else{B.wr++;B.tap=[...B.seq];B.res='show';say('沒關係，正確的順序是這樣');bfDraw();bLater(bNext,2600)}
+}
+/* 小心別按 */
+function gngNext(){
+  if(B.i>=B.n)return bFinish();B.cur=B.tr[B.i];B.hit=0;B.res=null;B.ph='show';bfDraw();
+  bLater(()=>{if(B.cur==='duck'){B.wr++;B.res='slow';sfx('undo')}else B.res='keep';B.ph='gap';B.i++;bfDraw();bLater(gngNext,B.res==='slow'?1000:600)},B.dur);
+}
+function gngTap(){
+  if(B.ph!=='show'||B.hit)return;B.hit=1;bClr();B.ph='gap';
+  if(B.cur==='duck'){B.res='good';sfx('tick')}else{B.res='bad';B.wr++;sfx('undo');say('要忍住喔')}
+  B.i++;bfDraw();bLater(gngNext,B.res==='good'?550:1200);
+}
+/* 顛倒國 */
+function dnShow(){
+  B.cur=B.tr[B.i];B.res=null;B.pick=null;B.ph='run';bfDraw();
+  if(B.lim)bLater(()=>{if(B.res)return;B.res='slow';B.wr++;sfx('undo');say('太慢了');bfDraw();bLater(bNext,1300)},B.lim);
+}
+function dnTap(x){
+  if(B.res||!DNA[x])return;bClr();B.pick=x;
+  if(x===DNA[B.cur]){B.res='good';sfx('level')}else{B.res='bad';B.wr++;sfx('undo');say('要反過來喔')}
+  bfDraw();bLater(bNext,B.res==='good'?700:1500);
+}
+/* 換規則 */
+function swShow(){
+  const r=B.rule[B.i],pr=B.i?B.rule[B.i-1]:null;B.res=null;B.pick=null;
+  if(B.lv<3&&r!==pr){B.ph='switch';bfDraw();say(r==='c'?(B.i?'換規則了！現在玩顏色遊戲，一樣顏色的放一起':'先玩顏色遊戲，一樣顏色的放一起'):'換規則了！現在玩形狀遊戲，一樣形狀的放一起');bLater(()=>{B.ph='run';bfDraw()},3200);return}
+  B.ph='run';bfDraw();if(B.lv===3)say(r==='c'?'比顏色':'比形狀');
+}
+function swTap(j){
+  if(B.ph!=='run'||B.res==='good'||!SWT[j])return;const r=B.rule[B.i],c=B.cards[B.i],t=SWT[j];B.pick=j;
+  if(r==='c'?t.c===c.c:t.s===c.s){B.res='good';sfx('level');bfDraw();bLater(bNext,800);return}
+  if(B.res!=='bad')B.wr++;B.res='bad';sfx('undo');say(r==='c'?'這次要比顏色喔':'這次要比形狀喔');bfDraw();
+}
+function bFinish(){
+  bClr();const g=BFS.find(x=>x.id===B.g),d=bfD(),miss=Math.min(8,B.wr),r=d.res[B.g]=d.res[B.g]||[0,0];r[0]+=miss;r[1]++;save(BFK,d);
+  B.v='end';B.end={title:miss?'玩完了！':'全部答對！',desc:miss?`多玩幾次，${g.k}會更厲害！`:`你的${g.k}好厲害！`,got:earn(10,miss,false,'b'+B.g,g.n)};
+  bfDraw();$('bf').scrollTop=0;
+  if(!miss){sfx('win');party();say('全部答對，你好厲害')}else{sfx('level');say('玩完了，你好棒')}
+}
+
+/* 畫面 */
+function bIcon(id,big){
+  const c='bic'+(big?' big':'');
+  if(id==='wm')return `<span class="${c}">${['berry','whale','star'].map((x,j)=>`<span class="bn">${bImg(x)}${big?`<b data-nozy>${j+1}</b>`:''}</span>`).join('')}</span>`;
+  if(id==='gng')return `<span class="${c}"><span class="bp">${bImg('duck')}${big?'<em>按</em>':''}</span><span class="bp bx">${bImg(big&&B.lv===3?'penguin':'frog')}${big?'<em>不要按</em>':''}</span></span>`;
+  if(id==='dn')return `<span class="${c}"><span class="bp">${BSUN}${big?'<em>看到太陽</em>':''}</span><b class="ar">→</b><span class="bp">${BMOON}${big?'<em>按月亮</em>':''}</span></span>`;
+  return `<span class="${c}">${bShape('red','star')}${bShape('blue','heart')}</span>`;
+}
+const bMsg=(t,cls)=>`<p class="amsg ${cls||''}">${t||''}</p>`;
+function bBody(){
+  const g=B.g;
+  if(B.ph==='intro')return `${bIcon(g,1)}<p class="cqt">${bRule()}</p><div class="mrow"><button class="go" type="button" id="bGo">開始！</button></div>`;
+  const pg=`<p class="pg">第 <span data-nozy>${Math.min(B.i+1,B.n)}</span> 題・共 <span data-nozy>${B.n}</span> 題</p>`;
+  if(g==='wm'){
+    const msg=B.ph==='show'?'看好喔…':B.ph==='tap'?'換你點！':B.res==='good'?'答對了！':B.res==='show'?'正確的順序是這樣':'不對喔，再看一次';
+    const last=B.tap.length-1;
+    return pg+`<p class="cqt">${msg}</p><div class="bwm n${B.tiles.length}${B.ph==='show'?' look':''}">${B.tiles.map((id,k)=>{const o=B.tap.indexOf(k),bad=B.res==='bad'&&B.tap[last]===k;return `<button type="button" data-bx="${k}" class="${B.on===k?'on':''}${o>-1&&!bad?' tp':''}${bad?' bad':''}${B.res==='good'&&o>-1?' good':''}">${bImg(id)}${o>-1&&!bad?`<b data-nozy>${o+1}</b>`:''}</button>`}).join('')}</div>`;
+  }
+  if(g==='gng'){
+    const m={good:['按得好！','good'],bad:['要忍住喔！','bad'],slow:['太慢了，小黃鴨跑掉了','bad'],keep:['忍住了，好棒！','good']}[B.res]||[];
+    return pg+`<p class="cqt">看到小黃鴨就按！</p><button type="button" class="bgo ${B.res||''}" data-bx="0" aria-label="按這裡">${B.ph==='show'?bImg(B.cur):B.ph==='ready'?'<b>準備…</b>':''}</button>${bMsg(...m)}`;
+  }
+  if(g==='dn'){
+    const c=B.cur,sz=c==='big'||c==='small';
+    const st=sz?`<div class="bstim">${bImg('berry',c==='big'?'bbig':'bsml')}</div>`:`<div class="bstim ${c}">${c==='sun'?BSUN:BMOON}</div>`;
+    const ops=sz?[['big','大',bImg('berry','bbig')],['small','小',bImg('berry','bsml')]]:[['sun','太陽',BSUN],['moon','月亮',BMOON]];
+    const m={good:['答對了！','good'],bad:['要反過來喔！','bad'],slow:['太慢了','bad']}[B.res]||[];
+    return pg+`<p class="cqt">反著按！</p>${st}${B.lim&&!B.res?`<div class="btm"><i style="animation-duration:${B.lim}ms"></i></div>`:''}<div class="bopt">${ops.map(([k,n,p])=>`<button type="button" data-bx="${k}" class="${k===B.pick?(B.res==='good'?'good':'bad'):''}${B.res&&B.res!=='good'&&k===DNA[c]?' hint':''}">${p}<em>${n}</em></button>`).join('')}</div>${bMsg(...m)}`;
+  }
+  const r=B.rule[B.i],c=B.cards[B.i];
+  if(B.ph==='switch')return pg+`<div class="bsw ${r}"><p class="big">${r==='c'?'顏色遊戲':'形狀遊戲'}</p><div class="bswi">${r==='c'?'<i style="background:#e8483b"></i><i style="background:#2f7de1"></i>':bShape('gray','star')+bShape('gray','heart')}</div><p class="cqt">${r==='c'?'一樣顏色的放一起':'一樣形狀的放一起'}</p></div>`;
+  return pg+`<p class="bru ${r}">${r==='c'?'彩色框：比顏色':'黑色框：比形狀'}</p><div class="bcard f${r}">${bShape(c.c,c.s)}</div><p class="cqt">要放到哪一邊？</p><div class="bopt">${SWT.map((t,j)=>`<button type="button" data-bx="${j}" class="${B.pick===j?(B.res==='good'?'good':'bad'):''}" aria-label="選項">${bShape(t.c,t.s)}</button>`).join('')}</div>${bMsg(B.res==='good'?'答對了！':B.res==='bad'?(r==='c'?'這次要比顏色喔':'這次要比形狀喔'):'',B.res)}`;
+}
+function bfDraw(){
+  const el=$('bf');let body='';
+  if(B.v==='home'){
+    const d=bfD();
+    body=`<p class="mh">動動腦，訓練專心和記憶！每個遊戲玩完一次就有金幣，玩得好明天會變難一點。</p>
+<div class="msec"><div class="bfl">${BFS.map(g=>{const lv=d.lv[g.id]||BF0,u=d.up[g.id];return `<button type="button" data-bs="${g.id}">${bIcon(g.id)}<span class="bnm">${g.n}</span><span class="bds">${g.d}</span><span class="bk">${g.k}</span><span class="bst">${'★'.repeat(lv)}<i>${'★'.repeat(3-lv)}</i></span>${u>0?'<span class="bup">今天變難一點囉！</span>':u<0?'<span class="bup dn">今天簡單一點</span>':''}${didToday('b'+g.id)?'<span class="tdt">今天玩過</span>':''}</button>`}).join('')}</div></div>`;
+  }else if(B.v==='play'){
+    body=`<div class="msec cq bq b-${B.g}">${bBody()}${B.ph==='intro'?'':'<div class="mrow"><button class="go alt" type="button" id="bHear">聽規則</button></div>'}</div>`;
+  }else{
+    const e=B.end;
+    body=`<div class="msec mend"><div style="width:min(40vw,170px);margin:0 auto">${artA(hero())}</div><p class="big">${e.title}</p><p class="mh">${e.desc}</p>${gotHtml(e.got)}
+<div class="mrow"><button class="go alt" type="button" id="bAgain">再玩一次</button><button class="go" type="button" id="bHome">回動腦遊戲</button><button class="go coinb" type="button" data-tocoin>去金幣小屋</button></div></div>`;
+  }
+  const t=B.v==='home'?'動腦遊戲':BFS.find(x=>x.id===B.g).n;
+  el.innerHTML=`<div class="ttb${B.v==='play'?' quiz':''}"><div class="tthd"><h2>${t}</h2>${B.v==='home'?artA(hero()):''}</div>${body}<div class="ttact">${B.v==='play'?'<button class="go alt" type="button" id="bHome">‹ 回上一頁</button>':''}<button class="go" type="button" id="bfClose">關閉</button></div></div>`;
+  if(zyOn)try{annotate()}catch(_){}
+}
+function openBf(){bClr();B={v:'home'};bfDraw();$('bf').hidden=false;$('bf').scrollTop=0}
+function closeBf(){bClr();B={v:'home'};$('bf').hidden=true;if(typeof dmDraw==='function')dmDraw()}
+function bfClick(e){
+  const t=e.target;let x;
+  if(t.closest('[data-tocoin]'))return closeBf();
+  if(t.closest('#bfClose'))return closeBf();
+  if(t.closest('#bHome'))return openBf();
+  if(x=t.closest('[data-bs]')){say(BFS.find(g=>g.id===x.dataset.bs).n);return bfStart(x.dataset.bs)}
+  if(t.closest('#bAgain'))return bfStart(B.g);
+  if(t.closest('#bGo'))return bGo();
+  if(t.closest('#bHear'))return say(bRule());
+  if(x=t.closest('[data-bx]')){const v=x.dataset.bx;if(B.g==='wm')wmTap(+v);else if(B.g==='gng')gngTap();else if(B.g==='dn')dnTap(v);else swTap(+v)}
+}
+setTimeout(()=>{
+  $('bf').addEventListener('click',bfClick);
+  $('bfBtn').addEventListener('click',()=>{say('動腦遊戲');openBf()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bf').hidden)closeBf()});
+  const e=document.createElement('style');e.textContent='html .go#bfBtn::before{background-image:url('+bPic('owl')+')}';document.head.append(e);
+},0);
+/*BF-END*/
 {const e=document.createElement('style');e.textContent=Object.entries({"eggbed": ["html .go#petNext::before"], "rainbow": ["html .go#openBook::before", "html #bookBtn::before"], "moon": ["html .go#openGn::before", "html #dNext::before"], "p_ham": ["html .ctabs [data-ctab=pet]::before"], "doghouse": ["html .ctabs [data-ctab=room]::before"], "bed": ["html .rsp [data-sp=r1]::before"], "sofa": ["html .rsp [data-sp=r2]::before"], "tree": ["html .rsp [data-sp=g]::before"], "chair": ["html .rcat [data-rcat=furn]::before"], "teddy": ["html .rcat [data-rcat=toy]::before"], "frame": ["html .rcat [data-rcat=deco]::before"], "flowers": ["html .rcat [data-rcat=gard]::before"], "cattree": ["html .rcat [data-rcat=pfurn]::before"], "bowl": ["html .rcat [data-rcat=gear]::before"], "easel": ["html .rcat [data-rcat=bg]::before"]}).map(([i,k])=>{const x=i.startsWith('p_')?petOf(i):STK.find(y=>y.id===i)&&['rainbow','moon'].includes(i)?STK.find(y=>y.id===i):FURN.find(y=>y.id===i);const u=x&&(x.src||x.b);return u?`${k.join(',')}{background-image:url(${u})}`:''}).join('\n');document.head.append(e)}
 const rClamp=(v,a,b)=>Math.min(b,Math.max(a,Math.round(v*10)/10));
 function roomPut(id){
